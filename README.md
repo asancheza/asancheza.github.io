@@ -4,7 +4,7 @@ Personal website at [alejandrosanchezacosta.com](https://alejandrosanchezacosta.
 
 ## Pages
 
-- `/`: English introduction, selected engineering and developer-mindset articles, and open-source projects.
+- `/`: English introduction, developer career support with LinkedIn contact, selected engineering and developer-mindset articles, and open-source projects.
 - `/newsletter/`: Spanish newsletter with the existing Mailchimp signup destination, list ID, and anti-bot field. Subscriptions are processed by Mailchimp, not this static site.
 - `/blog/`: English engineering blog, published separately from [asancheza/blog](https://github.com/asancheza/blog).
 - `/opensource/`: Project catalog, published separately from [asancheza/opensource](https://github.com/asancheza/opensource).
