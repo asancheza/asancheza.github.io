@@ -84,6 +84,24 @@ test('legacy blog entry redirects to the canonical blog with a non-JavaScript fa
   assert.doesNotMatch(index, /http-equiv="refresh"/);
 });
 
+test('sre-trends connects the catalog, original preview and prerendered article', async () => {
+  const catalog = await read('dist/opensource/index.html');
+  const card = catalog.match(/<article id="sre-trends" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card, 'Missing filterable sre-trends card');
+  assert.ok(card.includes('href="https://alejandrosanchezacosta.com/sre-trends/#/app"'));
+  assert.ok(card.includes('href="https://github.com/asancheza/sre-trends"'));
+  assert.match(card, /src="media\/sre-trends\.svg"/);
+  assert.match(card, /not a live feed or app screenshot/);
+  assert.match(card, /bounded collected sample/);
+  const route = '/blog/popular-in-your-feed-is-not-evidence-of-a-trend/';
+  assert.ok(card.includes(`href="${route}"`));
+  assert.ok((await read('dist/blog/index.html')).includes(`href="${route}"`));
+  const article = await read(`dist${route}index.html`);
+  assert.match(article, /Developer workflow/);
+  assert.ok(article.includes('href="https://alejandrosanchezacosta.com/sre-trends/#/app"'));
+  assert.ok(article.includes('href="https://github.com/asancheza/sre-trends"'));
+});
+
 test('all article URLs are published alongside the blog index and recovery page', async () => {
   for (const file of await readdir(new URL('../blog/_articles', import.meta.url))) {
     if (!file.endsWith('.md')) continue;

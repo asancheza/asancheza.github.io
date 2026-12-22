@@ -22,6 +22,7 @@ The shared global header links to Home, Blog, Open source and Newsletter (ES), w
 | Dockscan | A Rust CLI for Cargo SBOM vulnerabilities, Alpine image checks and offline Dockerfile rules. | [Website](https://alejandrosanchezacosta.com/dockscan/) | [GitHub](https://github.com/asancheza/dockscan) |
 | LinuxScope | A Rust toolkit for troubleshooting Linux processes, file descriptors, inodes and sockets through CLI, TUI and web interfaces. | [Website](https://alejandrosanchezacosta.com/linuxscope/) · [Demo](https://alejandrosanchezacosta.com/linuxscope/demo/) | [GitHub](https://github.com/asancheza/linuxscope) |
 | CloudAI Templates | AI skills, MCP servers, agents and runbooks for DevOps and SRE, with a searchable web catalog and local CLI. | [Website](https://alejandrosanchezacosta.com/cloudai-templates/) | [GitHub](https://github.com/asancheza/cloudai-templates) |
+| sre-trends | A source-backed reading radar for technical content, with filters, evidence and browser-local bookmarks. Rankings cover a bounded sample, not platform-wide popularity. | [App](https://alejandrosanchezacosta.com/sre-trends/#/app) | [GitHub](https://github.com/asancheza/sre-trends) |
 
 ## Local development
 
@@ -40,6 +41,8 @@ Open <http://localhost:8000/opensource/>. Projects, static images and links work
 Each project has a large preview. Kube Commander, KubeGraph and ArgoRun use their published recordings, linked from their original websites. The other nine GIFs are recorded tours of the projects' public websites (CloudTidy uses its web simulator with synthetic data), not recordings of applications running against real infrastructure. KubeOp shows an illustrative reconciliation lab without contacting Kubernetes; Dockscan shows illustrative reports without scanning or uploading files. LinuxScope uses its published static terminal capture from a Linux container, with a link to its browser demo. CloudAI Templates uses a static screenshot of its public website and illustrative CLI preview; no tools are connected or executed. Each preview identifies its source.
 
 Local GIFs are stored in `media/`, alongside a static PNG from the start of each tour. Animations load only when they enter the viewport, can be paused and respect `prefers-reduced-motion`. Static images are shown when JavaScript is disabled.
+
+sre-trends uses an original static SVG illustrating its collect, check and create workflow, not a live feed or application screenshot. Its card links to the app and a problem-focused blog article.
 
 ## Publishing
 

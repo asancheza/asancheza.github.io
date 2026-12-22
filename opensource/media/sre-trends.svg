@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title description">
+  <title id="title">sre-trends: from collected signals to original work</title>
+  <desc id="description">An illustrative workflow connecting Hacker News and YouTube to source review, a reading list and an original content brief. Not a live dashboard.</desc>
+  <rect width="1100" height="700" fill="#101114"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="70" y="85" fill="#b5a6ed" font-size="18" letter-spacing="3">SRE-TRENDS / READING RADAR</text>
+    <text x="70" y="155" fill="#f3f3f5" font-size="44" font-weight="600">Less scrolling. More evidence.</text>
+    <text x="70" y="200" fill="#aaaab5" font-size="22">A collected sample is a starting point, not a verdict.</text>
+    <path d="M330 355H410M690 355H770" fill="none" stroke="#b5a6ed" stroke-width="2"/>
+    <g fill="#191a20" stroke="#363640">
+      <rect x="70" y="265" width="260" height="240" rx="14"/>
+      <rect x="410" y="265" width="280" height="240" rx="14"/>
+      <rect x="770" y="265" width="260" height="240" rx="14"/>
+    </g>
+    <g fill="#b5a6ed" font-size="15" letter-spacing="2">
+      <text x="95" y="305">01 / COLLECT</text>
+      <text x="435" y="305">02 / CHECK</text>
+      <text x="795" y="305">03 / CREATE</text>
+    </g>
+    <g fill="#f3f3f5" font-size="24">
+      <text x="95" y="360">Hacker News</text>
+      <text x="95" y="400">YouTube</text>
+      <text x="435" y="360">Source + context</text>
+      <text x="795" y="360">Reading list</text>
+      <text x="795" y="400">Original brief</text>
+    </g>
+    <g fill="#aaaab5" font-size="18">
+      <text x="95" y="465">Bounded searches</text>
+      <text x="435" y="405">Counts, dates, coverage</text>
+      <text x="435" y="465">Unknown stays unknown</text>
+      <text x="795" y="465">Your own investigation</text>
+    </g>
+    <path d="M70 560H1030" stroke="#363640"/>
+    <text x="70" y="605" fill="#aaaab5" font-size="19">ILLUSTRATIVE WORKFLOW / NOT LIVE DATA</text>
+    <text x="70" y="642" fill="#b5a6ed" font-size="19">Sample rank is not global popularity. Views are not technical quality.</text>
+  </g>
+</svg>

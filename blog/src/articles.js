@@ -7,6 +7,7 @@ const sources = import.meta.glob('../_articles/*.md', {
 });
 
 const topics = {
+  'popular-in-your-feed-is-not-evidence-of-a-trend': 'Developer workflow',
   'your-incident-summary-is-convincing-where-is-the-evidence': 'Agent workflows',
   'you-deleted-the-log-why-is-the-disk-still-full': 'Infrastructure',
   'being-a-developer-in-2027': 'Developer mindset',

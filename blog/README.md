@@ -8,6 +8,7 @@ These are illustrative articles, not reports of real deployments. They contain n
 
 | Article | The problem |
 | --- | --- |
+| [Popular in your feed is not evidence of a trend.](_articles/popular-in-your-feed-is-not-evidence-of-a-trend.md) | sre-trends makes technical discovery inspectable without confusing a bounded source sample with global popularity or guaranteed virality. |
 | [Your incident summary is convincing. Where is the evidence?](_articles/your-incident-summary-is-convincing-where-is-the-evidence.md) | CloudAI Templates helps scope an agent-assisted investigation and keep observations separate from an unsupported root-cause story. |
 | [You deleted the log. Why is the disk still full?](_articles/you-deleted-the-log-why-is-the-disk-still-full.md) | LinuxScope connects unlinked files to live descriptors without mistaking a snapshot for proof of kernel reference identity or reclaimable bytes. |
 | [Being a developer in 2027: what's still worth getting good at?](_articles/being-a-developer-in-2027.md) | Reviewing and maintaining AI-assisted changes still requires independent checks and system knowledge. |
