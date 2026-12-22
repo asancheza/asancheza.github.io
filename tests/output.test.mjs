@@ -41,6 +41,20 @@ test('static page templates gain the shared header without changing page content
   }
 });
 
+test('Open Source publishes LinuxScope and CloudAI Templates as filterable projects with previews', async () => {
+  const html = await read('dist/opensource/index.html');
+  for (const [id, title] of [['linuxscope', 'LinuxScope'], ['cloudai-templates', 'CloudAI Templates']]) {
+    const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="development">([\\s\\S]*?)</article>`))?.[1];
+    assert.ok(card, `Missing filterable project: ${title}`);
+    assert.ok(card.includes(`<h3>${title}</h3>`));
+    assert.ok(card.includes(`href="https://alejandrosanchezacosta.com/${id}/"`));
+    assert.ok(card.includes(`href="https://github.com/asancheza/${id}"`));
+    assert.match(card, /<figure class="project-preview"><img [^>]+alt="[^"]+"/);
+    assert.match(card, /<figcaption>[^<]+/);
+  }
+  assert.ok(html.includes('href="https://alejandrosanchezacosta.com/linuxscope/demo/"'));
+});
+
 test('legacy blog entry redirects to the canonical blog with a non-JavaScript fallback', async () => {
   const html = await read('dist/blog.html');
   assert.match(html, /<link rel="canonical" href="https:\/\/alejandrosanchezacosta\.com\/blog\/">/);
