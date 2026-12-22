@@ -1,52 +1,33 @@
-# Alejandro Sanchez Acosta's Web Project
+# Alejandro Sanchez Acosta
 
-Welcome to the GitHub repository for [asancheza.github.io](https://asancheza.github.io), the personal website of Alejandro Sanchez Acosta. This platform aims to share ideas and advice for personal improvement delivered through a weekly newsletter and an online course.
+Personal website at [alejandrosanchezacosta.com](https://alejandrosanchezacosta.com/), hosted on GitHub Pages from `main:/`.
 
-## About the Project
+## Pages
 
-Alejandro Sanchez Acosta's website serves as a hub for individuals interested in personal development and growth. The site offers a subscription-based model where users can sign up to receive regular emails filled with insights and strategies to enhance various facets of life. The main offerings include a weekly newsletter, an online course, and testimonials from users who have gained value from these resources.
+- `/`: English introduction, selected engineering and developer-mindset articles, and open-source projects.
+- `/newsletter/`: Spanish newsletter with the existing Mailchimp signup destination, list ID, and anti-bot field. Subscriptions are processed by Mailchimp, not this static site.
+- `/blog/`: English engineering blog, published separately from [asancheza/blog](https://github.com/asancheza/blog).
+- `/opensource/`: Project catalog, published separately from [asancheza/opensource](https://github.com/asancheza/opensource).
 
-### Main Features
+The homepage and newsletter share `site.css` and `site.js`. The theme control follows the system preference until the visitor selects a theme, and uses an icon with a localized accessible label. No build step, framework, tracking script, or external font is needed for these pages.
 
-- **Weekly Newsletter**: Once subscribed, users receive emails every day, offering original and practical tips focused on personal development. These tips cover diverse topics without any commercial incentives or unrelated marketing materials.
+The legacy `blog.html`, `curso.html`, and `css/` files remain unchanged to preserve their existing URLs. They are separate from the current blog and the new visual styles.
 
-- **Testimonials**: The website includes feedback from subscribers who have found the newsletter valuable. These praises highlight the insightful and actionable nature of the content.
+## Local preview
 
-- **Online Course**: The course titled "Create an Extraordinary Life" provides comprehensive advice on various important life aspects, including emotional well-being, financial independence, and relationship building.
+```sh
+python3 -m http.server 8000
+```
 
-## Course Details
+Open `http://localhost:8000/` and `http://localhost:8000/newsletter/`. The project websites (`/blog/`, `/opensource/`, and individual tool sites) are served by their own repositories on the live domain; they are not included in this checkout.
 
-"Create an Extraordinary Life" is a thoughtfully designed course that delves into multiple areas essential for achieving holistic personal growth. Course modules cover:
+## Checks and publishing
 
-- **The Wheel of Life**: A tool to evaluate and balance different life areas.
-- **Journaling**: Techniques for self-awareness and reflection.
-- **Emotional Well-being**: Strategies to transform anxiety into well-being.
-- **Mindfulness Practices**: Daily affirmations and gratitude exercises.
-- **Relationships**: Guidance on understanding and improving personal relationships.
-- **Financial Education**: Managing money for financial freedom.
+```sh
+node --check site.js
+node --test tests/*.test.mjs
+```
 
-### Course Enrollment
+Check desktop and narrow mobile layouts, both themes, and the newsletter's native email validation before publishing. Do not send test subscriptions to the live list. The HTML form posts directly to Mailchimp; the site does not simulate subscription success or bypass the provider's confirmation steps.
 
-- **Price**: The course is priced at €99, which is a one-time payment that includes personal support for three months.
-- **No Refund Policy**: It is crucial to assess if the course is a suitable fit since refunds are not offered.
-- **Immediate Access**: Purchasers receive a download link via email instantly after buying the course.
-- **Support**: Alejandro provides email support for any inquiries or concerns throughout the duration of three months.
-
-## Subscription Information
-
-The subscription process is designed to be user-friendly, allowing potential subscribers to easily join or leave the list at any time. By entering an email address, users can begin receiving Alejandro's insightful daily tips.
-
-## Testimonials
-
-Subscribers have shared positive feedback on the value and impact of the newsletter:
-
-- "There are good newsletters, great newsletters, and then there's Alejandro's." – Fabio C.
-- "I love receiving a practical tip every day to apply in my life." – Beatriz T.
-
-## Connect with Alejandro
-
-You can follow Alejandro Sanchez Acosta through his GitHub profile for more insights and updates. Explore his profile [here](https://github.com/asancheza).
-
----
-
-For more detailed information and to access these transformative resources, visit the [website](https://asancheza.github.io). Embark on the journey towards personal growth and a more extraordinary life with Alejandro Sanchez Acosta's curated insights and resources.
+Pushing to `main` publishes through GitHub Pages. Keep `CNAME` unchanged: it owns the custom domain used by the separately published project sites.
