@@ -7,6 +7,8 @@ const sources = import.meta.glob('../_articles/*.md', {
 });
 
 const topics = {
+  'your-incident-summary-is-convincing-where-is-the-evidence': 'Agent workflows',
+  'you-deleted-the-log-why-is-the-disk-still-full': 'Infrastructure',
   'being-a-developer-in-2027': 'Developer mindset',
   'your-cronjob-exists-did-the-backup-actually-work': 'Kubernetes operators',
   'scan-the-image-you-deploy-not-the-tag-you-remember': 'Software supply chain',
