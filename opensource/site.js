@@ -1,28 +1,5 @@
 "use strict";
 
-const themeToggle = document.querySelector("#theme-toggle");
-const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
-
-function updateThemeButton() {
-  const theme = document.documentElement.dataset.theme ||
-    (systemTheme.matches ? "light" : "dark");
-  const nextTheme = theme === "dark" ? "light" : "dark";
-  themeToggle.dataset.nextTheme = nextTheme;
-  const label = `Switch to ${nextTheme} theme`;
-  themeToggle.setAttribute("aria-label", label);
-  themeToggle.setAttribute("title", label);
-}
-
-themeToggle.addEventListener("click", () => {
-  const currentTheme = document.documentElement.dataset.theme ||
-    (systemTheme.matches ? "light" : "dark");
-  document.documentElement.dataset.theme = currentTheme === "dark" ? "light" : "dark";
-  updateThemeButton();
-});
-systemTheme.addEventListener("change", updateThemeButton);
-updateThemeButton();
-themeToggle.hidden = false;
-
 const filters = document.querySelector("#filters");
 const cards = [...document.querySelectorAll(".card")];
 const projectCount = document.querySelector("#project-count");

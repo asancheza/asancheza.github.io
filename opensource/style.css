@@ -44,18 +44,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
 .skip { position: fixed; top: -100px; left: 20px; z-index: 20; padding: 10px; background: var(--panel); }
 .skip:focus { top: 10px; }
-header { border-bottom: 1px solid var(--line); background: var(--bg); }
-nav { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.03em; }
-.brand-label { margin-left: 14px; color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; }
-.mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 20px; font-weight: 500; }
-.nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 13px; }
-.nav-actions a, footer nav a { white-space: nowrap; }
-.nav-actions a { color: var(--muted); }
-#theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; padding: 8px; flex-shrink: 0; }
-#theme-toggle svg { display: none; width: 18px; height: 18px; }
-#theme-toggle[data-next-theme="light"] .sun-icon,
-#theme-toggle[data-next-theme="dark"] .moon-icon { display: block; }
 button, .button { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--text); }
 button { padding: 7px 12px; }
 .hero { padding: 116px 0 0; }
@@ -97,17 +85,15 @@ figcaption { margin-top: 14px; color: var(--muted); font-size: 11px; }
 .contribute { padding: 100px 0 120px; border-top: 1px solid var(--line); }
 .contribute > p:not(.eyebrow) { margin: 25px 0; max-width: 470px; color: var(--muted); font-size: 17px; }
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-footer nav { min-height: 0; justify-content: flex-start; flex-wrap: wrap; gap: 12px 20px; }
+footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+footer nav a { white-space: nowrap; }
 @media (max-width: 800px) {
-  .brand-label { display: none; }
   .section-heading, .project-details { display: block; }
   .section-heading > p, .card-links { margin-top: 24px; }
   footer { flex-wrap: wrap; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
-  nav { flex-wrap: wrap; gap: 12px; padding: 16px 0; }
-  .nav-actions { gap: 18px; flex-wrap: wrap; }
   .hero { padding-top: 64px; }
   .hero-description { font-size: 18px; }
   .hero-actions { margin-bottom: 60px; }

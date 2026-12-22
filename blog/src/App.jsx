@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { articles, featured } from './articles.js';
+import { headerContent } from '../../shared/header.js';
+import { initializeTheme } from '../../shared/theme.js';
 
 const categories = ['All writing', 'Infrastructure', 'Kubernetes operators', 'Software supply chain', 'Log pipelines', 'Agent workflows', 'Cloud operations', 'Developer workflow', 'Developer mindset'];
 
@@ -91,21 +93,9 @@ function Artwork({ topic, large = false }) {
   );
 }
 
-function Header() {
-  return (
-    <header className="site-header">
-      <div className="header-inner">
-        <a className="brand" href="/blog/"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>asancheza<span className="brand-divider">/</span><span className="brand-section">Writing</span></a>
-        <nav aria-label="Main navigation">
-          <a href="/">Home</a>
-          <a className="nav-active" href="/blog/" aria-current="true">Blog</a>
-          <a href="/opensource/">Open source</a>
-          <a href="/newsletter/" hrefLang="es">Newsletter (ES)</a>
-          <a className="github-link" href="https://github.com/asancheza/asancheza.github.io/tree/main/blog">GitHub <Arrow /></a>
-        </nav>
-      </div>
-    </header>
-  );
+function Header({ pathname }) {
+  useEffect(() => initializeTheme(), []);
+  return <header className="global-header" dangerouslySetInnerHTML={{ __html: headerContent(pathname) }} />;
 }
 
 function Footer() {
@@ -193,7 +183,7 @@ export function App({ pathname }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
+      <Header pathname={pathname} />
       <main id="main">{home ? <Home /> : article ? <Article article={article} /> : <section className="not-found"><p className="eyebrow">404 / PAGE NOT FOUND</p><h1>This path ends here.</h1><p>The next good question is back in the notebook.</p><a className="button" href="/blog/">Back to the writing <Arrow /></a></section>}</main>
       <Footer />
     </>

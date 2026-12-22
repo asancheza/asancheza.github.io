@@ -41,7 +41,7 @@ Keep examples generic. Do not publish customer information, credentials, interna
 
 ## Publishing
 
-The site uses React and Vite, with a dark, restrained visual style inspired by Kube Commander's landing page and Linear. Topic filters run in React; articles are rendered from Markdown.
+The site uses React and Vite, with a restrained light/dark visual style inspired by Kube Commander's landing page and Linear. Topic filters run in React; articles are rendered from Markdown.
 
 Every route is prerendered during the build, then hydrated in the browser. Article links work directly on GitHub Pages, including on refresh, and their content and metadata are available without JavaScript.
 
@@ -71,4 +71,4 @@ npm test
 
 Push source changes to the root repository's `main` to publish all sections together. To preview just the blog build, run `npm run preview --workspace blog`.
 
-The blog build creates the index, an HTML page for each article, and a recovery page in `blog/dist/`. The design includes original CSS diagrams, responsive layouts, keyboard focus states, and reduced-motion support. Header and footer navigation include Home, Blog, Open source, Newsletter (ES) and GitHub. The stylesheet requests Inter from Google Fonts, with system fonts as a fallback.
+The blog build creates the index, an HTML page for each article, and a recovery page in `blog/dist/`. The design includes original CSS diagrams, responsive layouts, keyboard focus states, and reduced-motion support. The global header shares the homepage's brand, Home/Blog/Open source/Newsletter (ES) links and theme control through `shared/header.js`, `shared/header.css` and `shared/theme.js`. Theme listeners are attached after hydration and cleaned up on unmount. The footer retains the blog's GitHub source link. The stylesheet requests Inter from Google Fonts for article content, with system fonts as a fallback; the global header uses the same system font as every other section.

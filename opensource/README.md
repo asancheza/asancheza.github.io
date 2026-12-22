@@ -4,7 +4,7 @@ An open source project catalog by [asancheza](https://github.com/asancheza), wit
 
 **[Explore the catalog](https://alejandrosanchezacosta.com/opensource/)**
 
-The header and footer link to Home, Blog, Newsletter (ES) and the website source. Its icon-only theme control shows the theme available on activation, with an accessible label and tooltip.
+The shared global header links to Home, Blog, Open source and Newsletter (ES), with the same brand, spacing and icon-only theme control as the rest of the site. Its accessible label and tooltip describe the theme available on activation. The footer keeps the website source link, and the hero links to the project list.
 
 | Project | Description | Website | Source |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Local GIFs are stored in `media/`, alongside a static PNG from the start of each
 
 ## Publishing
 
-The root repository's GitHub Actions workflow publishes this catalog together with the homepage, newsletter and blog. The build copies `index.html`, `style.css`, `site.js`, `LICENSE` and `media/` to `dist/opensource/`. There is no independent catalog deployment.
+The root repository's GitHub Actions workflow publishes this catalog together with the homepage, newsletter and blog. The build copies `index.html`, `style.css`, `site.js`, `LICENSE` and `media/` to `dist/opensource/`, and inserts the shared header at the template placeholder. The root theme module handles the header; the catalog's own script only handles filters and demo playback. There is no independent catalog deployment.
 
 The domain `alejandrosanchezacosta.com` is configured by the root `CNAME`. Do not add another domain file here. Local assets use relative paths to work under `/opensource/`. The [root README](../README.md) records the imported source revision and explains the old project Pages cutover.
 

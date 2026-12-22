@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { initializeTheme } from '../shared/theme.js';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 test('English home and Spanish newsletter remain separate with shared navigation', () => {
-  const home = read('index.html');
-  const newsletter = read('newsletter/index.html');
+  const home = read('dist/index.html');
+  const newsletter = read('dist/newsletter/index.html');
   assert.match(home, /<html lang="en">/);
   assert.match(newsletter, /<html lang="es">/);
   assert.doesNotMatch(home, /<form\b/);
@@ -33,21 +33,23 @@ test('theme icons and localized labels track toggles and system changes', () => 
     for (const matches of [false, true]) {
       const events = {};
       const attributes = {};
+      const listeners = new Set();
       const button = {
         dataset: {},
         hidden: true,
         setAttribute: (name, value) => { attributes[name] = value; },
-        addEventListener: (name, handler) => { events[name] = handler; },
+        addEventListener: (name, handler) => { events[name] = handler; listeners.add(handler); },
+        removeEventListener: (name, handler) => { listeners.delete(handler); },
       };
       const root = { lang, dataset: {} };
       const system = {
         matches,
-        addEventListener: (name, handler) => { events.systemChange = handler; },
+        addEventListener: (name, handler) => { events.systemChange = handler; listeners.add(handler); },
+        removeEventListener: (name, handler) => { listeners.delete(handler); },
       };
-      runInNewContext(read('site.js'), {
-        document: { documentElement: root, querySelector: () => button },
-        window: { matchMedia: () => system },
-      });
+      const doc = { documentElement: root, querySelector: () => button, defaultView: { matchMedia: () => system } };
+      const cleanup = initializeTheme(doc);
+      assert.equal(listeners.size, 2);
       assert.equal(button.hidden, false);
       assert.equal(button.dataset.nextTheme, matches ? 'dark' : 'light');
       assert.equal(attributes['aria-label'], lang === 'es' ?
@@ -65,6 +67,12 @@ test('theme icons and localized labels track toggles and system changes', () => 
       assert.equal(root.dataset.theme, matches ? 'light' : 'dark');
       events.click();
       assert.equal(root.dataset.theme, matches ? 'dark' : 'light');
+      cleanup();
+      assert.equal(listeners.size, 0);
+      const remountCleanup = initializeTheme(doc);
+      assert.equal(listeners.size, 2);
+      remountCleanup();
+      assert.equal(listeners.size, 0);
     }
   }
 });

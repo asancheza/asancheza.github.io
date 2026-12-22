@@ -1,0 +1,54 @@
+.global-header {
+  --header-bg: #08090a;
+  --header-panel: #101113;
+  --header-text: #f7f8f8;
+  --header-muted: #9a9da5;
+  --header-line: #27292e;
+  --header-accent: #aaa9ff;
+  border-bottom: 1px solid var(--header-line);
+  background: var(--header-bg);
+  color: var(--header-text);
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .global-header {
+    --header-bg: #fff;
+    --header-panel: #f7f8fa;
+    --header-text: #282a30;
+    --header-muted: #60646c;
+    --header-line: #dddfe4;
+    --header-accent: #535ab3;
+  }
+}
+:root[data-theme="light"] .global-header {
+  --header-bg: #fff;
+  --header-panel: #f7f8fa;
+  --header-text: #282a30;
+  --header-muted: #60646c;
+  --header-line: #dddfe4;
+  --header-accent: #535ab3;
+}
+.global-header .global-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; width: min(1120px, calc(100% - 64px)); margin-inline: auto; padding: 0; }
+.global-header a { color: inherit; text-decoration: none; }
+.global-header .global-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; letter-spacing: -.03em; white-space: nowrap; }
+.global-header .global-avatar { display: block; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.global-header .global-mark { color: var(--header-muted); font: 16px ui-monospace, monospace; }
+.global-header .global-caption { margin-left: 12px; color: var(--header-muted); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.global-header .global-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; color: var(--header-muted); font-size: 13px; }
+.global-header .global-links a { white-space: nowrap; }
+.global-header .global-links [aria-current] { color: var(--header-text); }
+.global-header a:hover { color: var(--header-accent); }
+.global-header a:focus-visible, .global-header button:focus-visible { outline: 2px solid var(--header-accent); outline-offset: 5px; }
+.global-header #theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; padding: 8px; border: 1px solid var(--header-line); border-radius: 7px; background: var(--header-panel); color: var(--header-text); cursor: pointer; }
+.global-header #theme-toggle[hidden] { display: none; }
+.global-header #theme-toggle:hover { border-color: var(--header-muted); }
+.global-header #theme-toggle svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.global-header #theme-toggle[data-next-theme="light"] .sun-icon,
+.global-header #theme-toggle[data-next-theme="dark"] .moon-icon { display: block; }
+@media (max-width: 1100px) {
+  .global-header .global-caption { display: none; }
+}
+@media (max-width: 720px) {
+  .global-header .global-nav { width: calc(100% - 40px); flex-wrap: wrap; justify-content: flex-start; gap: 14px; padding: 18px 0; }
+  .global-header .global-links { width: 100%; gap: 12px 18px; }
+}

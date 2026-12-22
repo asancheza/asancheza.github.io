@@ -3,6 +3,8 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+import { headerContent } from '../shared/header.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFile(resolve(root, path), 'utf8');
@@ -16,7 +18,7 @@ async function filesIn(directory) {
 
 test('one artifact preserves root pages, domain, legacy assets and catalog media verbatim', async () => {
   const preserved = [
-    'index.html', 'site.css', 'site.js', 'newsletter/index.html',
+    'site.css', 'site.js', 'shared/theme.js', 'shared/header.css', 'shared/avatar.png',
     'blog.html', 'curso.html', 'CNAME',
     ...await filesIn('css'),
     ...await filesIn('opensource/media'),
@@ -31,6 +33,43 @@ test('one artifact preserves root pages, domain, legacy assets and catalog media
   await access(new URL('../dist/.nojekyll', import.meta.url));
 });
 
+test('static page templates gain the shared header without changing page content', async () => {
+  for (const file of ['index.html', 'newsletter/index.html', 'opensource/index.html']) {
+    const output = await read(`dist/${file}`);
+    const template = output.replace(/<header class="global-header">[\s\S]*?<\/header>/, '<!-- global-header -->');
+    assert.equal(template, await read(file), file);
+  }
+});
+
+test('legacy blog entry redirects to the canonical blog with a non-JavaScript fallback', async () => {
+  const html = await read('dist/blog.html');
+  assert.match(html, /<link rel="canonical" href="https:\/\/alejandrosanchezacosta\.com\/blog\/">/);
+  assert.match(html, /<meta http-equiv="refresh" content="0; url=\/blog\/">/);
+  assert.match(html, /<a href="\/blog\/">Continue to the engineering blog<\/a>/);
+  assert.doesNotMatch(html, /<form\b|<script\b[^>]*\bsrc=|cookieyes|growsurf|Hablemos de mejorar/i);
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(script);
+  for (const pathname of ['/blog', '/blog.html']) {
+    for (const suffix of ['', '?source=legacy#writing']) {
+      const location = new URL(`https://alejandrosanchezacosta.com${pathname}${suffix}`);
+      let destination;
+      runInNewContext(script, {
+        window: {
+          location: {
+            search: location.search,
+            hash: location.hash,
+            replace: value => { destination = value; },
+          },
+        },
+      });
+      assert.equal(destination, `/blog/${suffix}`);
+    }
+  }
+  const index = await read('dist/blog/index.html');
+  assert.match(index, /Notes on building/);
+  assert.doesNotMatch(index, /http-equiv="refresh"/);
+});
+
 test('all article URLs are published alongside the blog index and recovery page', async () => {
   for (const file of await readdir(new URL('../blog/_articles', import.meta.url))) {
     if (!file.endsWith('.md')) continue;
@@ -43,12 +82,28 @@ test('all article URLs are published alongside the blog index and recovery page'
   await access(new URL('../dist/blog/404.html', import.meta.url));
 });
 
-test('blog and catalog headers and footers link to every unified section and GitHub', async () => {
+test('every page uses the shared global header with the correct active section', async () => {
+  const pages = ['dist/index.html', 'dist/newsletter/index.html', 'dist/opensource/index.html',
+    ...(await filesIn('dist/blog')).filter(path => path.endsWith('.html'))];
+  for (const page of pages) {
+    const pathname = page.slice('dist'.length).replace(/index\.html$/, '');
+    const html = await read(page);
+    const header = html.match(/<header class="global-header">([\s\S]*?)<\/header>/)?.[1];
+    assert.equal(header, headerContent(pathname, pathname === '/newsletter/' ? 'es' : 'en'), page);
+    assert.equal((header.match(/aria-current=/g) ?? []).length, 1, page);
+    const active = pathname.startsWith('/blog/') ? '/blog/' : pathname;
+    assert.ok(header.includes(`<a href="${active}" aria-current="${active === pathname ? 'page' : 'true'}"`), page);
+    assert.equal((html.match(/id="theme-toggle"/g) ?? []).length, 1, page);
+    assert.doesNotMatch(html, /<!-- global-header -->/);
+  }
+});
+
+test('blog and catalog footers keep section links and their source on GitHub', async () => {
   const pages = (await filesIn('dist/blog')).filter(path => path.endsWith('.html'));
   pages.push('dist/opensource/index.html');
   for (const page of pages) {
     const html = await read(page);
-    for (const tag of ['header', 'footer']) {
+    for (const tag of ['footer']) {
       const section = html.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`))?.[1];
       assert.ok(section, `${page}: ${tag}`);
       for (const href of ['/', '/blog/', '/opensource/', '/newsletter/']) {
@@ -69,7 +124,7 @@ test('unified pages resolve their own links, scripts, styles and local demo asse
     for (const match of html.matchAll(/(?:href|src|data-gif)="([^"]+)"/g)) {
       const url = new URL(match[1].replaceAll('&amp;', '&'), base);
       if (url.origin !== base.origin) continue;
-      if (!['/', '/newsletter/', '/blog/', '/opensource/', '/site.css', '/site.js']
+      if (!['/', '/newsletter/', '/blog/', '/opensource/', '/shared/', '/site.css', '/site.js']
         .some(path => url.pathname === path || (path.endsWith('/') && path !== '/' && url.pathname.startsWith(path)))) continue;
       const pathname = url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname;
       await access(new URL(`../dist${pathname}`, import.meta.url));
