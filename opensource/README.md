@@ -1,0 +1,54 @@
+# Open Source
+
+An open source project catalog by [asancheza](https://github.com/asancheza), with a Linear-inspired aesthetic: large typography, understated backgrounds, fine dividers, light and dark themes, and spacious sections with prominent demos.
+
+**[Explore the catalog](https://alejandrosanchezacosta.com/opensource/)**
+
+The header and footer link to Home, Blog, Newsletter (ES) and the website source. Its icon-only theme control shows the theme available on activation, with an accessible label and tooltip.
+
+| Project | Description | Website | Source |
+| --- | --- | --- | --- |
+| Kube HEC | An optimized log forwarder for Splunk. | [Website](https://alejandrosanchezacosta.com/kube-hec/) | [GitHub](https://github.com/asancheza/kube-hec) |
+| Kube Commander | Manage multiple Kubernetes clusters. | [Website](https://alejandrosanchezacosta.com/kube-commander/) | [GitHub](https://github.com/asancheza/kube-commander) |
+| KubeGraph | Visualize Kubernetes resources and their dependencies. | [Website](https://alejandrosanchezacosta.com/kubegraph/) | [GitHub](https://github.com/asancheza/kubegraph) |
+| CloudTidy | Clean up resources across multiple clouds. | [Website](https://alejandrosanchezacosta.com/cloudtidy/) | [GitHub](https://github.com/asancheza/cloudtidy) |
+| Cloud Dojo | A cloud lab simulator. | [Website](https://alejandrosanchezacosta.com/cloud-dojo/) | [GitHub](https://github.com/asancheza/cloud-dojo) |
+| ArgoRun | Run Argo workflows. | [Website](https://alejandrosanchezacosta.com/argorun/) | [GitHub](https://github.com/asancheza/argorun) |
+| AgentDeck | Run AI agents across multiple terminals with shared context. | [Website](https://alejandrosanchezacosta.com/agentdeck/) | [GitHub](https://github.com/asancheza/agentdeck) |
+| Git Friendly | Create clearer, better-structured Git commits. | [Website](https://alejandrosanchezacosta.com/git-friendly/) | [GitHub](https://github.com/asancheza/git-friendly) |
+| Podtui | A terminal interface for managing Podman containers. | [Website](https://alejandrosanchezacosta.com/podtui/) | [GitHub](https://github.com/asancheza/podtui) |
+| Agent Harbor | A lightweight control plane for agents, with isolated sandboxes, persistent files and auto-sleep. | [Website](https://alejandrosanchezacosta.com/agent-harbor/) | [GitHub](https://github.com/asancheza/agent-harbor) |
+| KubeOp | A Go SDK and starter kit for Kubernetes operators, with a project CLI and three working examples. | [Website](https://alejandrosanchezacosta.com/kubeop/) | [GitHub](https://github.com/asancheza/kubeop) |
+| Dockscan | A Rust CLI for Cargo SBOM vulnerabilities, Alpine image checks and offline Dockerfile rules. | [Website](https://alejandrosanchezacosta.com/dockscan/) | [GitHub](https://github.com/asancheza/dockscan) |
+
+## Local development
+
+A static catalog with no runtime dependencies. To preview the complete site, from the repository root:
+
+```sh
+npm ci
+npm run build
+python3 -m http.server 8000 --directory dist
+```
+
+Open <http://localhost:8000/opensource/>. Projects, static images and links work without JavaScript; JavaScript adds category filters, theme switching and playback of visible GIFs. The initial theme follows your system preference, and a manual selection lasts until you reload the page.
+
+## Demos
+
+Each project has a large preview. Kube Commander, KubeGraph and ArgoRun use their published recordings, linked from their original websites. The other nine GIFs are recorded tours of the projects' public websites (CloudTidy uses its web simulator with synthetic data), not recordings of applications running against real infrastructure. KubeOp shows an illustrative reconciliation lab without contacting Kubernetes; Dockscan shows illustrative reports without scanning or uploading files. Each preview identifies its source.
+
+Local GIFs are stored in `media/`, alongside a static PNG from the start of each tour. Animations load only when they enter the viewport, can be paused and respect `prefers-reduced-motion`. Static images are shown when JavaScript is disabled.
+
+## Publishing
+
+The root repository's GitHub Actions workflow publishes this catalog together with the homepage, newsletter and blog. The build copies `index.html`, `style.css`, `site.js`, `LICENSE` and `media/` to `dist/opensource/`. There is no independent catalog deployment.
+
+The domain `alejandrosanchezacosta.com` is configured by the root `CNAME`. Do not add another domain file here. Local assets use relative paths to work under `/opensource/`. The [root README](../README.md) records the imported source revision and explains the old project Pages cutover.
+
+## Contributing
+
+To update the catalog, edit the sections in `index.html` and the table in this README. Propose changes through an issue or pull request. To report problems or contribute to a tool, use that project's repository.
+
+## License
+
+This catalog's code is distributed under the [MIT license](LICENSE). It does not include the linked tools' source code: each project retains its own license.

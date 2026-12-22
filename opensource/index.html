@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Twelve open source projects by asancheza for Kubernetes, cloud, agents and development.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://alejandrosanchezacosta.com/opensource/">
+  <title>Open Source — asancheza</title>
+  <link rel="stylesheet" href="style.css?v=20261222-unified">
+  <script src="site.js?v=20261222-unified" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="/opensource/"><span class="mark" aria-hidden="true">/</span> asancheza<span class="brand-label">Open source</span></a>
+      <div class="nav-actions">
+        <a href="/">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="/blog/">Blog</a>
+        <a href="/newsletter/" hreflang="es">Newsletter (ES)</a>
+        <a href="https://github.com/asancheza/asancheza.github.io/tree/main/opensource">GitHub ↗</a>
+        <button id="theme-toggle" type="button" aria-label="Change theme" hidden>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Independent. Open. In your hands.</p>
+      <h1 id="hero-title">Tools to build.<br><span>Room for more.</span></h1>
+      <p class="hero-description">Twelve projects to work with Kubernetes, explore the cloud and take your development workflow further.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <a class="button" href="https://github.com/asancheza">View on GitHub ↗</a>
+      </div>
+      <div class="collection-index" aria-label="Collection categories"><span>01 — Kubernetes</span><span>02 — Cloud</span><span>03 — Development</span></div>
+    </section>
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">The collection / 12 projects</p><h2 id="projects-title">From source code.<br>To your workflow.</h2></div>
+        <p>A closer look at every tool.<br>Its story, its demo and its code.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="kubernetes" aria-pressed="false">Kubernetes</button>
+        <button type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+        <button type="button" data-filter="development" aria-pressed="false">Development</button>
+      </div>
+      <p id="project-count" class="project-count" role="status" aria-live="polite" hidden></p>
+      <button id="motion-toggle" type="button" aria-pressed="false" hidden>Pause demos</button>
+      <div class="grid">
+        <article class="card" data-category="kubernetes">
+          <span class="number">01 / Observability</span>
+          <div class="project-details"><div>
+          <h3>Kube HEC</h3><p>An optimized log forwarder for Splunk.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kube-hec/" aria-label="Visit the Kube HEC website">Visit website ↗</a><a href="https://github.com/asancheza/kube-hec" aria-label="View Kube HEC source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/kube-hec.png" data-gif="media/kube-hec.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Kube HEC website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
+        </article>
+        <article class="card" data-category="kubernetes">
+          <span class="number">02 / Operations</span>
+          <div class="project-details"><div>
+          <h3>Kube Commander</h3><p>Manage multiple Kubernetes clusters.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kube-commander/" aria-label="Visit the Kube Commander website">Visit website ↗</a><a href="https://github.com/asancheza/kube-commander" aria-label="View Kube Commander source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/kube-commander/media/web-demo.png" data-gif="https://alejandrosanchezacosta.com/kube-commander/media/web-demo.gif" width="1200" height="833" loading="lazy" decoding="async" alt="Kube Commander web demo showing resources, Argo and metrics"><figcaption>A local Kube Commander demo with synthetic data. No connection to a live cluster.</figcaption></figure>
+        </article>
+        <article class="card" data-category="kubernetes">
+          <span class="number">03 / Relationships</span>
+          <div class="project-details"><div>
+          <h3>KubeGraph</h3><p>Visualize Kubernetes resources and their dependencies.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kubegraph/" aria-label="Visit the KubeGraph website">Visit website ↗</a><a href="https://github.com/asancheza/kubegraph" aria-label="View KubeGraph source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/kubegraph/media/panels-demo.png" data-gif="https://alejandrosanchezacosta.com/kubegraph/media/panels-demo.gif" loading="lazy" decoding="async" alt="KubeGraph demo showing panels and resource relationships"><figcaption>A demo recording published by KubeGraph.</figcaption></figure>
+        </article>
+        <article class="card" data-category="cloud">
+          <span class="number">04 / Resources</span>
+          <div class="project-details"><div>
+          <h3>CloudTidy</h3><p>Clean up resources across multiple clouds.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloudtidy/" aria-label="Visit the CloudTidy website">Visit website ↗</a><a href="https://github.com/asancheza/cloudtidy" aria-label="View CloudTidy source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/cloudtidy.png" data-gif="media/cloudtidy.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public CloudTidy web demo"><figcaption>A tour of the web simulator with synthetic data. No live cloud accounts are accessed.</figcaption></figure>
+        </article>
+        <article class="card" data-category="cloud">
+          <span class="number">05 / Learning</span>
+          <div class="project-details"><div>
+          <h3>Cloud Dojo</h3><p>A cloud lab simulator.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloud-dojo/" aria-label="Visit the Cloud Dojo website">Visit website ↗</a><a href="https://github.com/asancheza/cloud-dojo" aria-label="View Cloud Dojo source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/cloud-dojo.png" data-gif="media/cloud-dojo.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Cloud Dojo website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
+        </article>
+        <article class="card" data-category="kubernetes">
+          <span class="number">06 / Automation</span>
+          <div class="project-details"><div>
+          <h3>ArgoRun</h3><p>Run Argo workflows.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/argorun/" aria-label="Visit the ArgoRun website">Visit website ↗</a><a href="https://github.com/asancheza/argorun" aria-label="View ArgoRun source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/argorun/console.png" data-gif="https://alejandrosanchezacosta.com/argorun/console-tour.gif" loading="lazy" decoding="async" alt="Tour of the ArgoRun console"><figcaption>A demo recording published by ArgoRun.</figcaption></figure>
+        </article>
+        <article class="card" data-category="development">
+          <span class="number">07 / Agents</span>
+          <div class="project-details"><div>
+          <h3>AgentDeck</h3><p>Run AI agents across multiple terminals with shared context.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/agentdeck/" aria-label="Visit the AgentDeck website">Visit website ↗</a><a href="https://github.com/asancheza/agentdeck" aria-label="View AgentDeck source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/agentdeck.png" data-gif="media/agentdeck.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public AgentDeck website"><figcaption>A tour of the website and its illustrative mockup. No live agents or terminals are running.</figcaption></figure>
+        </article>
+        <article class="card" data-category="development">
+          <span class="number">08 / History</span>
+          <div class="project-details"><div>
+          <h3>Git Friendly</h3><p>Create clearer, better-structured Git commits.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/git-friendly/" aria-label="Visit the Git Friendly website">Visit website ↗</a><a href="https://github.com/asancheza/git-friendly" aria-label="View Git Friendly source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/git-friendly.png" data-gif="media/git-friendly.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Git Friendly website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
+        </article>
+        <article class="card" data-category="development">
+          <span class="number">09 / Containers</span>
+          <div class="project-details"><div>
+          <h3>Podtui</h3><p>A terminal interface for managing Podman containers.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/podtui/" aria-label="Visit the Podtui website">Visit website ↗</a><a href="https://github.com/asancheza/podtui" aria-label="View Podtui source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/podtui.png" data-gif="media/podtui.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Podtui website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
+        </article>
+        <article class="card" data-category="development">
+          <span class="number">10 / Agent infrastructure</span>
+          <div class="project-details"><div>
+          <h3>Agent Harbor</h3><p>A lightweight control plane for agents, with isolated sandboxes, persistent files and auto-sleep.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/agent-harbor/" aria-label="Visit the Agent Harbor website">Visit website ↗</a><a href="https://github.com/asancheza/agent-harbor" aria-label="View Agent Harbor source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/agent-harbor.png?v=1d5e8093" data-gif="media/agent-harbor.gif?v=cad4b06c" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Agent Harbor website"><figcaption>A tour of the website and its illustrative preview. Not a live session; no agents are running.</figcaption></figure>
+        </article>
+        <article id="kubeop" class="card" data-category="kubernetes">
+          <span class="number">11 / Operator SDK</span>
+          <div class="project-details"><div>
+          <h3>KubeOp</h3><p>A Go SDK and starter kit for Kubernetes operators, with a project CLI and three working examples.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kubeop/" aria-label="Visit the KubeOp website">Visit website ↗</a><a href="https://github.com/asancheza/kubeop" aria-label="View KubeOp source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/kubeop.png" data-gif="media/kubeop.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public KubeOp website and its operator examples"><figcaption>A tour of the website and its illustrative reconciliation lab. No Kubernetes cluster is contacted.</figcaption></figure>
+        </article>
+        <article id="dockscan" class="card" data-category="development">
+          <span class="number">12 / Container checks</span>
+          <div class="project-details"><div>
+          <h3>Dockscan</h3><p>A Rust CLI for Cargo SBOM vulnerabilities, Alpine image checks and offline Dockerfile rules.</p>
+          </div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/dockscan/" aria-label="Visit the Dockscan website">Visit website ↗</a><a href="https://github.com/asancheza/dockscan" aria-label="View Dockscan source code on GitHub">Source code ↗</a></div>
+          </div>
+          <figure class="project-preview"><img src="media/dockscan.png" data-gif="media/dockscan.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Dockscan website and its illustrative reports"><figcaption>A tour of the website and its illustrative scan reports. No files are scanned or uploaded.</figcaption></figure>
+        </article>
+      </div>
+    </section>
+    <section class="contribute" aria-labelledby="contribute-title">
+      <p class="eyebrow">Built to be shared</p>
+      <h2 id="contribute-title">Open source.<br>Open to ideas.</h2>
+      <p>Explore the code, share feedback or contribute to each project's repository.</p>
+      <a class="button primary" href="https://github.com/asancheza">Explore GitHub ↗</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>asancheza / open source</span>
+    <span>Catalog licensed under MIT · Each project retains its own license.</span>
+    <nav aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/opensource/" aria-current="page">Open source</a>
+      <a href="/newsletter/" hreflang="es">Newsletter (ES)</a>
+      <a href="https://github.com/asancheza/asancheza.github.io/tree/main/opensource">Website source ↗</a>
+    </nav>
+  </footer>
+</body>
+</html>
