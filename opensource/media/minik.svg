@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title description">
   <title id="title">Minik: from user space to a Rust kernel</title>
-  <desc id="description">An illustrative architecture diagram, not a screenshot. Init, shell and commands run as ring-3 ELF processes above Minik's own kernel. The kernel provides memory and page tables, RAMFS and RTL8139 networking with ARP, IPv4 and ICMP ping. QEMU in Docker boots the system, including on ARM Macs. DNS and TCP/UDP sockets are planned.</desc>
+  <desc id="description">An illustrative architecture diagram, not a screenshot. Init, shell, commands and MicroPython run as ring-3 ELF processes above Minik's own kernel. The kernel provides memory and page tables, RAMFS and RTL8139 networking with ARP, IPv4, ICMP ping, UDP sockets and TCP client sockets. DNS runs in user space with UDP and TCP fallback. QEMU in Docker boots the system, including on ARM Macs. TCP server sockets are not supported.</desc>
   <rect width="1100" height="700" rx="12" fill="#08090a"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
     <text x="64" y="78" fill="#9291ff" font-size="15" letter-spacing="2">MINIK / EDUCATIONAL OPERATING SYSTEM</text>
@@ -10,7 +10,7 @@
     <text x="90" y="263" fill="#9291ff" font-size="14">USER SPACE / RING-3 ELF PROCESSES</text>
     <text x="90" y="306" fill="#f7f8f8" font-size="25">init</text>
     <text x="290" y="306" fill="#f7f8f8" font-size="25">shell</text>
-    <text x="490" y="306" fill="#f7f8f8" font-size="25">standalone commands</text>
+    <text x="490" y="306" fill="#f7f8f8" font-size="25">commands + MicroPython</text>
     <path d="M550 338v36m-7-7 7 7 7-7" fill="none" stroke="#9291ff" stroke-width="2"/>
     <rect x="64" y="385" width="972" height="182" rx="10" fill="#101113" stroke="#32343c"/>
     <text x="90" y="423" fill="#9291ff" font-size="14">MINIK KERNEL / NOT LINUX</text>
@@ -20,8 +20,8 @@
     <text x="403" y="479" fill="#f7f8f8" font-size="23">RAMFS</text>
     <text x="403" y="516" fill="#8a8f98" font-size="18">In-memory filesystem</text>
     <text x="715" y="479" fill="#f7f8f8" font-size="23">RTL8139 networking</text>
-    <text x="715" y="516" fill="#8a8f98" font-size="18">ARP / IPv4 / ICMP ping</text>
+    <text x="715" y="516" fill="#8a8f98" font-size="18">IPv4 / ICMP / UDP / TCP</text>
     <text x="64" y="619" fill="#8a8f98" font-size="17">Boot with QEMU in Docker, including on ARM Macs.</text>
-    <text x="64" y="653" fill="#8a8f98" font-size="15">Illustrative architecture / DNS and TCP/UDP sockets planned, not shipped.</text>
+    <text x="64" y="653" fill="#8a8f98" font-size="15">Illustrative architecture / User-space DNS / TCP client sockets, not servers.</text>
   </g>
 </svg>

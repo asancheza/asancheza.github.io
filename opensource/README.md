@@ -24,7 +24,7 @@ The shared global header links to Home, Blog, Open source and Newsletter (ES), w
 | CloudAI Templates | AI skills, MCP servers, agents and runbooks for DevOps and SRE, with a searchable web catalog and local CLI. | [Website](https://alejandrosanchezacosta.com/cloudai-templates/) | [GitHub](https://github.com/asancheza/cloudai-templates) |
 | sre-trends | A source-backed reading radar for technical content, with filters, evidence and browser-local bookmarks. Rankings cover a bounded sample, not platform-wide popularity. | [App](https://alejandrosanchezacosta.com/sre-trends/#/app) | [GitHub](https://github.com/asancheza/sre-trends) |
 | Resh | An early-stage reusable terminal project for Rust and the web. Design preview and roadmap available; execution backend and Ghostty integration planned. | [Website](https://alejandrosanchezacosta.com/resh/) | [GitHub](https://github.com/asancheza/resh) |
-| Minik | An educational x86_64 OS in Rust with its own kernel, user-space processes, a shell and IPv4 ping. Runs through QEMU in Docker, including on ARM Macs; DNS and TCP/UDP sockets remain planned. | [Website](https://alejandrosanchezacosta.com/minik/) | [GitHub](https://github.com/asancheza/minik) |
+| Minik | An educational x86_64 OS in Rust with its own kernel, user-space processes, a shell and MicroPython. Includes IPv4 ping, DNS, UDP sockets and TCP client sockets. Runs through QEMU in Docker, including on ARM Macs. | [Website](https://alejandrosanchezacosta.com/minik/) | [GitHub](https://github.com/asancheza/minik) |
 
 ## Local development
 
@@ -53,8 +53,10 @@ integration as planned, and links to the website and source repository.
 
 Minik uses an original static SVG illustrating its user-space and kernel
 architecture, not a running OS screenshot. It has its own kernel, not Linux;
-DNS and TCP/UDP sockets remain planned. The introduction and metadata omit a
-fixed project total; the collection heading and filter status show the count.
+DNS, UDP sockets and TCP client sockets are implemented, alongside a user-space
+MicroPython interpreter. TCP server sockets are not supported. The introduction
+and metadata omit a fixed project total; the collection heading and filter
+status show the count.
 
 ## Publishing
 

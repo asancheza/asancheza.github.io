@@ -106,9 +106,15 @@ test('Minik is filterable with honest capabilities and the introduction has no f
   assert.ok(card, 'Missing filterable Minik card');
   assert.ok(card.includes('href="https://alejandrosanchezacosta.com/minik/"'));
   assert.ok(card.includes('href="https://github.com/asancheza/minik"'));
-  assert.match(card, /own kernel, user-space processes, a shell and IPv4 ping/);
+  assert.match(card, /own kernel, user-space processes, a shell and MicroPython/);
   assert.match(card, /QEMU in Docker, including on ARM Macs/);
-  assert.match(card, /DNS and TCP\/UDP sockets are planned, not shipped/);
+  assert.match(card, /IPv4 ping, DNS, UDP sockets and TCP client sockets/);
+  assert.match(card, /TCP sockets support client connections, not servers/);
+  const diagram = await read('dist/opensource/media/minik.svg');
+  for (const copy of [card, diagram]) {
+    assert.doesNotMatch(copy, /planned|not shipped/);
+    assert.match(copy, /MicroPython/);
+  }
   assert.match(card, /src="media\/minik\.svg"/);
   assert.match(card, /not a running OS screenshot/);
   assert.match(card, /not Linux/);
