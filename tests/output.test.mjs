@@ -98,7 +98,23 @@ test('Resh appears in the catalog with a preview and an explicit early-stage sta
   assert.match(card, /no commands run/);
   const count = (html.match(/<article\b[^>]*class="card"/g) ?? []).length;
   assert.ok(html.includes(`The collection / ${count} projects`));
-  assert.match(html, /Sixteen projects/);
+});
+
+test('Minik is filterable with honest capabilities and the introduction has no fixed total', async () => {
+  const html = await read('dist/opensource/index.html');
+  const card = html.match(/<article id="minik" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card, 'Missing filterable Minik card');
+  assert.ok(card.includes('href="https://alejandrosanchezacosta.com/minik/"'));
+  assert.ok(card.includes('href="https://github.com/asancheza/minik"'));
+  assert.match(card, /own kernel, user-space processes, a shell and IPv4 ping/);
+  assert.match(card, /QEMU in Docker, including on ARM Macs/);
+  assert.match(card, /DNS and TCP\/UDP sockets are planned, not shipped/);
+  assert.match(card, /src="media\/minik\.svg"/);
+  assert.match(card, /not a running OS screenshot/);
+  assert.match(card, /not Linux/);
+  const introduction = html.match(/<p class="hero-description">([^<]+)<\/p>/)?.[1];
+  assert.equal(introduction, 'Projects to work with Kubernetes, troubleshoot Linux, explore the cloud, discover technical content and take your development workflow further.');
+  assert.match(html, /<meta name="description" content="Open source projects by asancheza/);
 });
 
 test('sre-trends connects the catalog, original preview and prerendered article', async () => {
