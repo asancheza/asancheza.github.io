@@ -23,6 +23,7 @@ The shared global header links to Home, Blog, Open source and Newsletter (ES), w
 | LinuxScope | A Rust toolkit for troubleshooting Linux processes, file descriptors, inodes and sockets through CLI, TUI and web interfaces. | [Website](https://alejandrosanchezacosta.com/linuxscope/) · [Demo](https://alejandrosanchezacosta.com/linuxscope/demo/) | [GitHub](https://github.com/asancheza/linuxscope) |
 | CloudAI Templates | AI skills, MCP servers, agents and runbooks for DevOps and SRE, with a searchable web catalog and local CLI. | [Website](https://alejandrosanchezacosta.com/cloudai-templates/) | [GitHub](https://github.com/asancheza/cloudai-templates) |
 | sre-trends | A source-backed reading radar for technical content, with filters, evidence and browser-local bookmarks. Rankings cover a bounded sample, not platform-wide popularity. | [App](https://alejandrosanchezacosta.com/sre-trends/#/app) | [GitHub](https://github.com/asancheza/sre-trends) |
+| Resh | An early-stage reusable terminal project for Rust and the web. Design preview and roadmap available; execution backend and Ghostty integration planned. | [Website](https://alejandrosanchezacosta.com/resh/) | [GitHub](https://github.com/asancheza/resh) |
 
 ## Local development
 
@@ -43,6 +44,11 @@ Each project has a large preview. Kube Commander, KubeGraph and ArgoRun use thei
 Local GIFs are stored in `media/`, alongside a static PNG from the start of each tour. Animations load only when they enter the viewport, can be paused and respect `prefers-reduced-motion`. Static images are shown when JavaScript is disabled.
 
 sre-trends uses an original static SVG illustrating its collect, check and create workflow, not a live feed or application screenshot. Its card links to the app and a problem-focused blog article.
+
+Resh uses a static screenshot of its published terminal design preview. Its
+authored example outputs are not collected process evidence or a functioning
+shell. The card explicitly identifies the execution backend and Ghostty
+integration as planned, and links to the website and source repository.
 
 ## Publishing
 

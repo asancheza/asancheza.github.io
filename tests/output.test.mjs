@@ -76,12 +76,29 @@ test('legacy blog entry redirects to the canonical blog with a non-JavaScript fa
           },
         },
       });
+
       assert.equal(destination, `/blog/${suffix}`);
     }
   }
   const index = await read('dist/blog/index.html');
   assert.match(index, /Notes on building/);
   assert.doesNotMatch(index, /http-equiv="refresh"/);
+});
+
+test('Resh appears in the catalog with a preview and an explicit early-stage status', async () => {
+  const html = await read('dist/opensource/index.html');
+  const card = html.match(/<article id="resh" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card, 'Missing filterable Resh card');
+  assert.ok(card.includes('href="https://alejandrosanchezacosta.com/resh/"'));
+  assert.ok(card.includes('href="https://github.com/asancheza/resh"'));
+  assert.match(card, /early-stage/);
+  assert.match(card, /planned, not shipped/);
+  assert.match(card, /src="media\/resh\.png"/);
+  assert.match(card, /not a functioning terminal/);
+  assert.match(card, /no commands run/);
+  const count = (html.match(/<article\b[^>]*class="card"/g) ?? []).length;
+  assert.ok(html.includes(`The collection / ${count} projects`));
+  assert.match(html, /Sixteen projects/);
 });
 
 test('sre-trends connects the catalog, original preview and prerendered article', async () => {
