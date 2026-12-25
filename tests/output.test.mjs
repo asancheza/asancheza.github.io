@@ -123,15 +123,15 @@ test('Minik is filterable with honest capabilities and the introduction has no f
   assert.match(html, /<meta name="description" content="Open source projects by asancheza/);
 });
 
-test('Korral and Roco are filterable, and Korral is labeled as an MVP on simulated nodes', async () => {
+test('Korral, GPUMend and Roco are filterable, and the GPU projects are labeled as MVPs on simulated nodes', async () => {
   const html = await read('dist/opensource/index.html');
-  for (const [id, category] of [['korral', 'kubernetes'], ['roco', 'development']]) {
+  for (const [id, category] of [['korral', 'kubernetes'], ['gpumend', 'kubernetes'], ['roco', 'development']]) {
     const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="${category}">([\\s\\S]*?)</article>`))?.[1];
     assert.ok(card, `Missing filterable project: ${id}`);
     assert.ok(card.includes(`href="https://alejandrosanchezacosta.com/${id}/"`));
     assert.ok(card.includes(`href="https://github.com/asancheza/${id}"`));
     assert.ok(card.includes(`src="media/${id}.png"`));
-    if (id === 'korral') assert.match(card, /MVP tested on simulated nodes/);
+    if (category === 'kubernetes') assert.match(card, /MVP tested on simulated nodes/);
   }
 });
 
