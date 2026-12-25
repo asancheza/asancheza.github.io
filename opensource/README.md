@@ -25,6 +25,8 @@ The shared global header links to Home, Blog, Open source and Newsletter (ES), w
 | sre-trends | A source-backed reading radar for technical content, with filters, evidence and browser-local bookmarks. Rankings cover a bounded sample, not platform-wide popularity. | [App](https://alejandrosanchezacosta.com/sre-trends/#/app) | [GitHub](https://github.com/asancheza/sre-trends) |
 | Resh | An early-stage reusable terminal project for Rust and the web. Design preview and roadmap available; execution backend and Ghostty integration planned. | [Website](https://alejandrosanchezacosta.com/resh/) | [GitHub](https://github.com/asancheza/resh) |
 | Minik | An educational x86_64 OS in Rust with its own kernel, user-space processes, a shell and MicroPython. Includes IPv4 ping, DNS, UDP sockets and TCP client sockets. Runs through QEMU in Docker, including on ARM Macs. | [Website](https://alejandrosanchezacosta.com/minik/) | [GitHub](https://github.com/asancheza/minik) |
+| Korral | A Kubernetes scheduler plugin that keeps GPU training jobs in as few racks as possible, with gang scheduling, team quotas and optional reservations. An MVP tested on simulated nodes. | [Website](https://alejandrosanchezacosta.com/korral/) | [GitHub](https://github.com/asancheza/korral) |
+| Roco | A 3D delivery arcade for the browser, built with Three.js. Seven vehicles, twelve destinations and timed runs, with keyboard and touch controls. | [Website](https://alejandrosanchezacosta.com/roco/) · [Play](https://alejandrosanchezacosta.com/roco/play/) | [GitHub](https://github.com/asancheza/roco) |
 
 ## Local development
 
@@ -57,6 +59,10 @@ DNS, UDP sockets and TCP client sockets are implemented, alongside a user-space
 MicroPython interpreter. TCP server sockets are not supported. The introduction
 and metadata omit a fixed project total; the collection heading and filter
 status show the count.
+
+Korral and Roco use static screenshots of their public websites. Korral shows a
+simplified placement demo, not a cluster or physical GPUs; Roco shows a gameplay
+image and links to the playable game.
 
 ## Publishing
 

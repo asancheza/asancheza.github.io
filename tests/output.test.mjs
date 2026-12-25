@@ -123,6 +123,18 @@ test('Minik is filterable with honest capabilities and the introduction has no f
   assert.match(html, /<meta name="description" content="Open source projects by asancheza/);
 });
 
+test('Korral and Roco are filterable, and Korral is labeled as an MVP on simulated nodes', async () => {
+  const html = await read('dist/opensource/index.html');
+  for (const [id, category] of [['korral', 'kubernetes'], ['roco', 'development']]) {
+    const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="${category}">([\\s\\S]*?)</article>`))?.[1];
+    assert.ok(card, `Missing filterable project: ${id}`);
+    assert.ok(card.includes(`href="https://alejandrosanchezacosta.com/${id}/"`));
+    assert.ok(card.includes(`href="https://github.com/asancheza/${id}"`));
+    assert.ok(card.includes(`src="media/${id}.png"`));
+    if (id === 'korral') assert.match(card, /MVP tested on simulated nodes/);
+  }
+});
+
 test('sre-trends connects the catalog, original preview and prerendered article', async () => {
   const catalog = await read('dist/opensource/index.html');
   const card = catalog.match(/<article id="sre-trends" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];
