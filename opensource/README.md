@@ -28,6 +28,7 @@ The shared global header links to Home, Blog, Open source and Newsletter (ES), w
 | Korral | A Kubernetes scheduler plugin that keeps GPU training jobs in as few racks as possible, with gang scheduling, team quotas and optional reservations. An MVP tested on simulated nodes. | [Website](https://alejandrosanchezacosta.com/korral/) | [GitHub](https://github.com/asancheza/korral) |
 | Roco | A 3D delivery arcade for the browser, built with Three.js. Seven vehicles, twelve destinations and timed runs, with keyboard and touch controls. | [Website](https://alejandrosanchezacosta.com/roco/) · [Play](https://alejandrosanchezacosta.com/roco/play/) | [GitHub](https://github.com/asancheza/roco) |
 | GPUMend | A Kubernetes operator that tells a broken GPU from a broken job, isolates the node, recreates the job elsewhere and returns the node once repaired. An MVP tested on simulated nodes. | [Website](https://alejandrosanchezacosta.com/gpumend/) | [GitHub](https://github.com/asancheza/gpumend) |
+| Gitlane | An independent Kubernetes-native CI/CD engine in Go, with isolated CI jobs, immutable artifact promotion, reviewed plans and rollout verification. Early alpha; no Argo dependency. | [Website](https://alejandrosanchezacosta.com/gitlane/) · [Offline demo](https://alejandrosanchezacosta.com/gitlane/demo/?demo=1) | [GitHub](https://github.com/asancheza/gitlane) |
 
 ## Local development
 
@@ -64,6 +65,10 @@ status show the count.
 Korral, GPUMend and Roco use static screenshots of their public websites. Korral and
 GPUMend show simplified browser models, not a cluster or physical GPUs; Roco shows a
 gameplay image and links to the playable game.
+
+Gitlane uses an original static SVG illustrating its delivery flow, not a running
+pipeline screenshot. Its card identifies the early-alpha status and links to the
+offline console demo, which uses synthetic data without contacting Git or Kubernetes.
 
 ## Publishing
 

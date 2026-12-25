@@ -135,6 +135,23 @@ test('Korral, GPUMend and Roco are filterable, and the GPU projects are labeled 
   }
 });
 
+test('Gitlane is filterable with an early-alpha status and a labeled offline demo', async () => {
+  const html = await read('dist/opensource/index.html');
+  const card = html.match(/<article id="gitlane" class="card" data-category="kubernetes">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card, 'Missing filterable Gitlane card');
+  for (const url of [
+    'https://alejandrosanchezacosta.com/gitlane/',
+    'https://alejandrosanchezacosta.com/gitlane/demo/?demo=1',
+    'https://github.com/asancheza/gitlane',
+  ]) assert.ok(card.includes(`href="${url}"`));
+  assert.match(card, /Early alpha/);
+  assert.match(card, /no Argo CD or Argo Workflows dependency/);
+  assert.match(card, /synthetic data; no Git or Kubernetes connection/);
+  assert.match(card, /not a running pipeline screenshot/);
+  assert.match(card, /src="media\/gitlane\.svg"/);
+  await access(resolve(root, 'dist/opensource/media/gitlane.svg'));
+});
+
 test('sre-trends connects the catalog, original preview and prerendered article', async () => {
   const catalog = await read('dist/opensource/index.html');
   const card = catalog.match(/<article id="sre-trends" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];

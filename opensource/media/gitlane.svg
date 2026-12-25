@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title description">
+  <title id="title">Gitlane: from commit to verified rollout</title>
+  <desc id="description">An illustrative delivery flow, not a screenshot or execution evidence. Pin a Git revision, run isolated CI, review the resource plan and verify rollout. Gitlane is an independent early-alpha Kubernetes-native CI/CD engine with no Argo dependency.</desc>
+  <rect width="1100" height="700" rx="12" fill="#08090a"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="64" y="78" fill="#9291ff" font-size="15" letter-spacing="2">GITLANE / KUBERNETES-NATIVE CI/CD</text>
+    <text x="64" y="143" fill="#f7f8f8" font-size="48" font-weight="550">From commit to cluster.</text>
+    <text x="64" y="181" fill="#8a8f98" font-size="20">Independent engine / Go / Early alpha</text>
+    <g fill="#101113" stroke="#32343c">
+      <rect x="64" y="260" width="216" height="190" rx="10"/>
+      <rect x="316" y="260" width="216" height="190" rx="10"/>
+      <rect x="568" y="260" width="216" height="190" rx="10"/>
+      <rect x="820" y="260" width="216" height="190" rx="10"/>
+    </g>
+    <path d="M283 355h26m-7-7 7 7-7 7m233-7h26m-7-7 7 7-7 7m233-7h26m-7-7 7 7-7 7" fill="none" stroke="#9291ff" stroke-width="2"/>
+    <g fill="#9291ff" font-size="14">
+      <text x="88" y="300">01 / CHECKOUT</text>
+      <text x="340" y="300">02 / TEST</text>
+      <text x="592" y="300">03 / REVIEW</text>
+      <text x="844" y="300">04 / DELIVER</text>
+    </g>
+    <g fill="#f7f8f8" font-size="23">
+      <text x="88" y="351">Git revision</text>
+      <text x="340" y="351">Isolated CI</text>
+      <text x="592" y="351">Resource plan</text>
+      <text x="844" y="351">Verify rollout</text>
+    </g>
+    <g fill="#8a8f98" font-size="17">
+      <text x="88" y="402">Pin the commit</text>
+      <text x="340" y="402">Kubernetes Jobs</text>
+      <text x="592" y="402">Review changes</text>
+      <text x="844" y="402">Check the result</text>
+    </g>
+    <text x="64" y="530" fill="#f7f8f8" font-size="24">Build once. Promote the same digest.</text>
+    <text x="64" y="571" fill="#8a8f98" font-size="20">Reviewed plans / Independent approvals / Delivery evidence</text>
+    <text x="64" y="644" fill="#8a8f98" font-size="16">Illustrative flow, not a running pipeline / No Argo CD or Argo Workflows dependency.</text>
+  </g>
+</svg>
