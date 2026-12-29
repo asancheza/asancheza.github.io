@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://alejandrosanchezacosta.com/opensource/">
   <title>Open Source — asancheza</title>
-  <link rel="stylesheet" href="style.css?v=20261229-topics">
+  <link rel="stylesheet" href="style.css?v=20261229-simple">
   <link rel="stylesheet" href="/shared/header.css?v=20261222-header">
   <script type="module" src="/site.js?v=20261222-header"></script>
   <script src="site.js?v=20261229-topics" defer></script>
@@ -17,20 +17,11 @@
   <!-- global-header -->
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Independent. Open. In your hands.</p>
-      <h1 id="hero-title">Tools to build.<br><span>Room for more.</span></h1>
-      <p class="hero-description">Projects to work with Kubernetes, troubleshoot Linux, explore the cloud, discover technical content and take your development workflow further.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-        <a class="button" href="https://github.com/asancheza">View on GitHub ↗</a>
-      </div>
-      <div class="collection-index" aria-label="Collection categories"><span>01 — Kubernetes</span><span>02 — Cloud</span><span>03 — Development</span></div>
+      <h1 id="hero-title">Open source</h1>
+      <p class="hero-description">Tools for cloud, security and development.</p>
     </section>
     <section id="projects" class="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">The collection / 26 projects</p><h2 id="projects-title">From source code.<br>To your workflow.</h2></div>
-        <p>A closer look at every tool.<br>Its story, its demo and its code.</p>
-      </div>
+      <h2 id="projects-title" class="sr-only">Projects</h2>
       <div class="filters" id="filters" role="group" aria-label="Filter projects by topic" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="kubernetes" aria-pressed="false">Kubernetes</button>
@@ -42,132 +33,132 @@
         <button type="button" data-filter="learning" aria-pressed="false">Learning</button>
         <button type="button" data-filter="development" aria-pressed="false">Development</button>
       </div>
-      <p id="project-count" class="project-count" role="status" aria-live="polite" hidden></p>
+      <p id="project-count" class="project-count" role="status" aria-live="polite">26 projects</p>
       <button id="motion-toggle" type="button" aria-pressed="false" hidden>Pause demos</button>
       <div class="grid">
         <article class="card" data-category="kubernetes">
           <span class="number">01 / Observability</span>
           <div class="project-details"><div>
-          <h3>Kube HEC</h3><p>An optimized log forwarder for Splunk.</p>
+          <h3>kube-hec</h3><p>An optimized log forwarder for Splunk.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kube-hec/" aria-label="Visit the Kube HEC website">Visit website ↗</a><a href="https://github.com/asancheza/kube-hec" aria-label="View Kube HEC source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kube-hec/" aria-label="Visit the kube-hec website">Visit website ↗</a><a href="https://github.com/asancheza/kube-hec" aria-label="View kube-hec source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/kube-hec.png" data-gif="media/kube-hec.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Kube HEC website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
         </article>
         <article class="card" data-category="kubernetes cloud">
           <span class="number">02 / Operations</span>
           <div class="project-details"><div>
-          <h3>Kube Commander</h3><p>Manage multiple Kubernetes clusters.</p>
+          <h3>kube-commander</h3><p>Manage multiple Kubernetes clusters.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kube-commander/" aria-label="Visit the Kube Commander website">Visit website ↗</a><a href="https://github.com/asancheza/kube-commander" aria-label="View Kube Commander source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kube-commander/" aria-label="Visit the kube-commander website">Visit website ↗</a><a href="https://github.com/asancheza/kube-commander" aria-label="View kube-commander source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/kube-commander/media/web-demo.png" data-gif="https://alejandrosanchezacosta.com/kube-commander/media/web-demo.gif" width="1200" height="833" loading="lazy" decoding="async" alt="Kube Commander web demo showing resources, Argo and metrics"><figcaption>A local Kube Commander demo with synthetic data. No connection to a live cluster.</figcaption></figure>
         </article>
         <article class="card" data-category="kubernetes">
           <span class="number">03 / Relationships</span>
           <div class="project-details"><div>
-          <h3>KubeGraph</h3><p>Visualize Kubernetes resources and their dependencies.</p>
+          <h3>kubegraph</h3><p>Visualize Kubernetes resources and their dependencies.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kubegraph/" aria-label="Visit the KubeGraph website">Visit website ↗</a><a href="https://github.com/asancheza/kubegraph" aria-label="View KubeGraph source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kubegraph/" aria-label="Visit the kubegraph website">Visit website ↗</a><a href="https://github.com/asancheza/kubegraph" aria-label="View kubegraph source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/kubegraph/media/panels-demo.png" data-gif="https://alejandrosanchezacosta.com/kubegraph/media/panels-demo.gif" loading="lazy" decoding="async" alt="KubeGraph demo showing panels and resource relationships"><figcaption>A demo recording published by KubeGraph.</figcaption></figure>
         </article>
         <article class="card" data-category="cloud">
           <span class="number">04 / Resources</span>
           <div class="project-details"><div>
-          <h3>CloudTidy</h3><p>Clean up resources across multiple clouds.</p>
+          <h3>cloudtidy</h3><p>Clean up resources across multiple clouds.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloudtidy/" aria-label="Visit the CloudTidy website">Visit website ↗</a><a href="https://github.com/asancheza/cloudtidy" aria-label="View CloudTidy source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloudtidy/" aria-label="Visit the cloudtidy website">Visit website ↗</a><a href="https://github.com/asancheza/cloudtidy" aria-label="View cloudtidy source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/cloudtidy.png" data-gif="media/cloudtidy.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public CloudTidy web demo"><figcaption>A tour of the web simulator with synthetic data. No live cloud accounts are accessed.</figcaption></figure>
         </article>
         <article class="card" data-category="cloud learning">
           <span class="number">05 / Learning</span>
           <div class="project-details"><div>
-          <h3>Cloud Dojo</h3><p>A cloud lab simulator.</p>
+          <h3>cloud-dojo</h3><p>A cloud lab simulator.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloud-dojo/" aria-label="Visit the Cloud Dojo website">Visit website ↗</a><a href="https://github.com/asancheza/cloud-dojo" aria-label="View Cloud Dojo source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloud-dojo/" aria-label="Visit the cloud-dojo website">Visit website ↗</a><a href="https://github.com/asancheza/cloud-dojo" aria-label="View cloud-dojo source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/cloud-dojo.png" data-gif="media/cloud-dojo.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Cloud Dojo website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
         </article>
         <article class="card" data-category="kubernetes">
           <span class="number">06 / Automation</span>
           <div class="project-details"><div>
-          <h3>ArgoRun</h3><p>Run Argo workflows.</p>
+          <h3>argorun</h3><p>Run Argo workflows.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/argorun/" aria-label="Visit the ArgoRun website">Visit website ↗</a><a href="https://github.com/asancheza/argorun" aria-label="View ArgoRun source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/argorun/" aria-label="Visit the argorun website">Visit website ↗</a><a href="https://github.com/asancheza/argorun" aria-label="View argorun source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/argorun/console.png" data-gif="https://alejandrosanchezacosta.com/argorun/console-tour.gif" loading="lazy" decoding="async" alt="Tour of the ArgoRun console"><figcaption>A demo recording published by ArgoRun.</figcaption></figure>
         </article>
         <article class="card" data-category="development ai">
           <span class="number">07 / Agents</span>
           <div class="project-details"><div>
-          <h3>AgentDeck</h3><p>Run AI agents across multiple terminals with shared context.</p>
+          <h3>agentdeck</h3><p>Run AI agents across multiple terminals with shared context.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/agentdeck/" aria-label="Visit the AgentDeck website">Visit website ↗</a><a href="https://github.com/asancheza/agentdeck" aria-label="View AgentDeck source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/agentdeck/" aria-label="Visit the agentdeck website">Visit website ↗</a><a href="https://github.com/asancheza/agentdeck" aria-label="View agentdeck source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/agentdeck.png" data-gif="media/agentdeck.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public AgentDeck website"><figcaption>A tour of the website and its illustrative mockup. No live agents or terminals are running.</figcaption></figure>
         </article>
         <article class="card" data-category="development">
           <span class="number">08 / History</span>
           <div class="project-details"><div>
-          <h3>Git Friendly</h3><p>Create clearer, better-structured Git commits.</p>
+          <h3>git-friendly</h3><p>Create clearer, better-structured Git commits.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/git-friendly/" aria-label="Visit the Git Friendly website">Visit website ↗</a><a href="https://github.com/asancheza/git-friendly" aria-label="View Git Friendly source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/git-friendly/" aria-label="Visit the git-friendly website">Visit website ↗</a><a href="https://github.com/asancheza/git-friendly" aria-label="View git-friendly source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/git-friendly.png" data-gif="media/git-friendly.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Git Friendly website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
         </article>
         <article class="card" data-category="development linux">
           <span class="number">09 / Containers</span>
           <div class="project-details"><div>
-          <h3>Podtui</h3><p>A terminal interface for managing Podman containers.</p>
+          <h3>podtui</h3><p>A terminal interface for managing Podman containers.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/podtui/" aria-label="Visit the Podtui website">Visit website ↗</a><a href="https://github.com/asancheza/podtui" aria-label="View Podtui source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/podtui/" aria-label="Visit the podtui website">Visit website ↗</a><a href="https://github.com/asancheza/podtui" aria-label="View podtui source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/podtui.png" data-gif="media/podtui.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Podtui website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
         </article>
         <article class="card" data-category="development ai cloud">
           <span class="number">10 / Agent infrastructure</span>
           <div class="project-details"><div>
-          <h3>Agent Harbor</h3><p>A lightweight control plane for agents, with isolated sandboxes, persistent files and auto-sleep.</p>
+          <h3>agent-harbor</h3><p>A lightweight control plane for agents, with isolated sandboxes, persistent files and auto-sleep.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/agent-harbor/" aria-label="Visit the Agent Harbor website">Visit website ↗</a><a href="https://github.com/asancheza/agent-harbor" aria-label="View Agent Harbor source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/agent-harbor/" aria-label="Visit the agent-harbor website">Visit website ↗</a><a href="https://github.com/asancheza/agent-harbor" aria-label="View agent-harbor source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/agent-harbor.png?v=1d5e8093" data-gif="media/agent-harbor.gif?v=cad4b06c" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Agent Harbor website"><figcaption>A tour of the website and its illustrative preview. Not a live session; no agents are running.</figcaption></figure>
         </article>
         <article id="kubeop" class="card" data-category="kubernetes development">
           <span class="number">11 / Operator SDK</span>
           <div class="project-details"><div>
-          <h3>KubeOp</h3><p>A Go SDK and starter kit for Kubernetes operators, with a project CLI and three working examples.</p>
+          <h3>kubeop</h3><p>A Go SDK and starter kit for Kubernetes operators, with a project CLI and three working examples.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kubeop/" aria-label="Visit the KubeOp website">Visit website ↗</a><a href="https://github.com/asancheza/kubeop" aria-label="View KubeOp source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/kubeop/" aria-label="Visit the kubeop website">Visit website ↗</a><a href="https://github.com/asancheza/kubeop" aria-label="View kubeop source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/kubeop.png" data-gif="media/kubeop.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public KubeOp website and its operator examples"><figcaption>A tour of the website and its illustrative reconciliation lab. No Kubernetes cluster is contacted.</figcaption></figure>
         </article>
         <article id="dockscan" class="card" data-category="development security">
           <span class="number">12 / Container checks</span>
           <div class="project-details"><div>
-          <h3>Dockscan</h3><p>A Rust CLI for Cargo SBOM vulnerabilities, Alpine image checks and offline Dockerfile rules.</p>
+          <h3>dockscan</h3><p>A Rust CLI for Cargo SBOM vulnerabilities, Alpine image checks and offline Dockerfile rules.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/dockscan/" aria-label="Visit the Dockscan website">Visit website ↗</a><a href="https://github.com/asancheza/dockscan" aria-label="View Dockscan source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/dockscan/" aria-label="Visit the dockscan website">Visit website ↗</a><a href="https://github.com/asancheza/dockscan" aria-label="View dockscan source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/dockscan.png" data-gif="media/dockscan.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Dockscan website and its illustrative reports"><figcaption>A tour of the website and its illustrative scan reports. No files are scanned or uploaded.</figcaption></figure>
         </article>
         <article id="linuxscope" class="card" data-category="development linux">
           <span class="number">13 / Linux troubleshooting</span>
           <div class="project-details"><div>
-          <h3>LinuxScope</h3><p>A Rust toolkit for troubleshooting Linux processes, file descriptors, inodes and sockets through CLI, TUI and web interfaces.</p>
+          <h3>linuxscope</h3><p>A Rust toolkit for troubleshooting Linux processes, file descriptors, inodes and sockets through CLI, TUI and web interfaces.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/linuxscope/" aria-label="Visit the LinuxScope website">Visit website ↗</a><a href="https://github.com/asancheza/linuxscope" aria-label="View LinuxScope source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/linuxscope/" aria-label="Visit the linuxscope website">Visit website ↗</a><a href="https://github.com/asancheza/linuxscope" aria-label="View linuxscope source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/linuxscope/media/tui-processes.png" width="1230" height="868" loading="lazy" decoding="async" alt="LinuxScope terminal process explorer showing processes, descriptors and memory"><figcaption>A terminal screenshot published by LinuxScope, captured in a Linux container. <a href="https://alejandrosanchezacosta.com/linuxscope/demo/">Try the browser demo ↗</a></figcaption></figure>
         </article>
         <article id="cloudai-templates" class="card" data-category="development ai cloud kubernetes">
           <span class="number">14 / AI for operations</span>
           <div class="project-details"><div>
-          <h3>CloudAI Templates</h3><p>AI skills, MCP servers, agents and runbooks for DevOps and SRE, with a searchable web catalog and local CLI.</p>
+          <h3>cloudai-templates</h3><p>AI skills, MCP servers, agents and runbooks for DevOps and SRE, with a searchable web catalog and local CLI.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloudai-templates/" aria-label="Visit the CloudAI Templates website">Visit website ↗</a><a href="https://github.com/asancheza/cloudai-templates" aria-label="View CloudAI Templates source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/cloudai-templates/" aria-label="Visit the cloudai-templates website">Visit website ↗</a><a href="https://github.com/asancheza/cloudai-templates" aria-label="View cloudai-templates source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/cloudai-templates.png" width="1100" height="700" loading="lazy" decoding="async" alt="CloudAI Templates website introducing its DevOps and SRE catalog"><figcaption>A screenshot of the public website and its illustrative CLI preview. No tools are connected or executed.</figcaption></figure>
         </article>
@@ -183,54 +174,54 @@
         <article id="resh" class="card" data-category="development">
           <span class="number">16 / Embeddable terminals</span>
           <div class="project-details"><div>
-          <h3>Resh</h3><p>An early-stage reusable terminal project for Rust and the web. Explore the component design and roadmap; the execution backend and Ghostty integration are planned, not shipped.</p>
+          <h3>resh</h3><p>An early-stage reusable terminal project for Rust and the web. Explore the component design and roadmap; the execution backend and Ghostty integration are planned, not shipped.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/resh/" aria-label="Visit the Resh website">Visit website ↗</a><a href="https://github.com/asancheza/resh" aria-label="View Resh source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/resh/" aria-label="Visit the resh website">Visit website ↗</a><a href="https://github.com/asancheza/resh" aria-label="View resh source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/resh.png" width="1100" height="486" loading="lazy" decoding="async" alt="Resh website design preview showing an embeddable terminal workspace and authored example output"><figcaption>A screenshot of the published design preview, not a functioning terminal. Example outputs are authored; no commands run and no host is contacted.</figcaption></figure>
         </article>
         <article id="minik" class="card" data-category="development learning">
           <span class="number">17 / Operating systems</span>
           <div class="project-details"><div>
-          <h3>Minik</h3><p>An educational x86_64 operating system written in Rust, with its own kernel, user-space processes, a shell and MicroPython. Includes IPv4 ping, DNS, UDP sockets and TCP client sockets. Boot it with QEMU in Docker, including on ARM Macs.</p>
+          <h3>minik</h3><p>An educational x86_64 operating system written in Rust, with its own kernel, user-space processes, a shell and MicroPython. Includes IPv4 ping, DNS, UDP sockets and TCP client sockets. Boot it with QEMU in Docker, including on ARM Macs.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/minik/" aria-label="Visit the Minik website">Visit website ↗</a><a href="https://github.com/asancheza/minik" aria-label="View Minik source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/minik/" aria-label="Visit the minik website">Visit website ↗</a><a href="https://github.com/asancheza/minik" aria-label="View minik source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/minik.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Minik architecture: user-space init, shell, commands and MicroPython above a Rust kernel with memory, RAMFS and IPv4 networking"><figcaption>An illustrative architecture diagram, not a running OS screenshot. Minik has its own kernel; it is not Linux. TCP sockets support client connections, not servers.</figcaption></figure>
         </article>
         <article id="korral" class="card" data-category="kubernetes gpu ai">
           <span class="number">18 / GPU scheduling</span>
           <div class="project-details"><div>
-          <h3>Korral</h3><p>A Kubernetes scheduler plugin that keeps GPU training jobs in as few racks as possible, with gang scheduling, team quotas and optional reservations. An MVP tested on simulated nodes.</p>
+          <h3>korral</h3><p>A Kubernetes scheduler plugin that keeps GPU training jobs in as few racks as possible, with gang scheduling, team quotas and optional reservations. An MVP tested on simulated nodes.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/korral/" aria-label="Visit the Korral website">Visit website ↗</a><a href="https://github.com/asancheza/korral" aria-label="View Korral source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/korral/" aria-label="Visit the korral website">Visit website ↗</a><a href="https://github.com/asancheza/korral" aria-label="View korral source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/korral.png" width="1100" height="700" loading="lazy" decoding="async" alt="Korral website demo comparing how many racks one training job uses with two placement strategies"><figcaption>A screenshot of the simplified placement demo on the website. No Kubernetes cluster or physical GPUs are involved.</figcaption></figure>
         </article>
         <article id="roco" class="card" data-category="development">
           <span class="number">19 / Browser games</span>
           <div class="project-details"><div>
-          <h3>Roco</h3><p>A 3D delivery arcade for the browser, built with Three.js. Seven vehicles, twelve destinations and timed runs, with keyboard and touch controls.</p>
+          <h3>roco</h3><p>A 3D delivery arcade for the browser, built with Three.js. Seven vehicles, twelve destinations and timed runs, with keyboard and touch controls.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/roco/" aria-label="Visit the Roco website">Visit website ↗</a><a href="https://github.com/asancheza/roco" aria-label="View Roco source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/roco/" aria-label="Visit the roco website">Visit website ↗</a><a href="https://github.com/asancheza/roco" aria-label="View roco source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/roco.png" width="1100" height="700" loading="lazy" decoding="async" alt="Roco website showing a night delivery run in Tokyo"><figcaption>A screenshot of the project website with a gameplay image. <a href="https://alejandrosanchezacosta.com/roco/play/">Play in the browser ↗</a></figcaption></figure>
         </article>
         <article id="gpumend" class="card" data-category="kubernetes gpu ai">
           <span class="number">20 / GPU repair</span>
           <div class="project-details"><div>
-          <h3>GPUMend</h3><p>A Kubernetes operator that tells a broken GPU from a broken job, isolates the node, recreates the job elsewhere and returns the node once repaired. An MVP tested on simulated nodes.</p>
+          <h3>gpumend</h3><p>A Kubernetes operator that tells a broken GPU from a broken job, isolates the node, recreates the job elsewhere and returns the node once repaired. An MVP tested on simulated nodes.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/gpumend/" aria-label="Visit the GPUMend website">Visit website ↗</a><a href="https://github.com/asancheza/gpumend" aria-label="View GPUMend source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/gpumend/" aria-label="Visit the gpumend website">Visit website ↗</a><a href="https://github.com/asancheza/gpumend" aria-label="View gpumend source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/gpumend.png" width="1100" height="700" loading="lazy" decoding="async" alt="GPUMend website demo comparing a rule that counts errors on each GPU with GPUMend when a job has a bug"><figcaption>A screenshot of the simplified model on the website. No Kubernetes cluster or physical GPUs are involved.</figcaption></figure>
         </article>
         <article id="gitlane" class="card" data-category="kubernetes development">
           <span class="number">21 / Continuous delivery</span>
           <div class="project-details"><div>
-          <h3>Gitlane</h3><p>An independent Kubernetes-native CI/CD engine in Go, with isolated CI jobs, immutable artifact promotion, reviewed plans and rollout verification. Early alpha; no Argo CD or Argo Workflows dependency.</p>
+          <h3>gitlane</h3><p>An independent Kubernetes-native CI/CD engine in Go, with isolated CI jobs, immutable artifact promotion, reviewed plans and rollout verification. Early alpha; no Argo CD or Argo Workflows dependency.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/gitlane/" aria-label="Visit the Gitlane website">Visit website ↗</a><a href="https://github.com/asancheza/gitlane" aria-label="View Gitlane source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/gitlane/" aria-label="Visit the gitlane website">Visit website ↗</a><a href="https://github.com/asancheza/gitlane" aria-label="View gitlane source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/gitlane.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Gitlane delivery flow from a pinned Git revision through isolated CI, reviewed plans and verified rollout"><figcaption>An illustrative delivery flow, not a running pipeline screenshot. <a href="https://alejandrosanchezacosta.com/gitlane/demo/?demo=1">Try the offline demo ↗</a> with synthetic data; no Git or Kubernetes connection.</figcaption></figure>
         </article>
@@ -246,27 +237,27 @@
         <article id="assembly" class="card" data-category="development linux learning">
           <span class="number">23 / Assembly learning</span>
           <div class="project-details"><div>
-          <h3>Assembly</h3><p>Learn Linux x86-64 assembly by implementing 50 familiar commands, with real NASM source, direct syscalls, a web catalog and a Rust TUI. Teaching programs, not replacements for GNU utilities.</p>
+          <h3>assembly</h3><p>Learn Linux x86-64 assembly by implementing 50 familiar commands, with real NASM source, direct syscalls, a web catalog and a Rust TUI. Teaching programs, not replacements for GNU utilities.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/assembly/" aria-label="Visit the Assembly website">Visit website ↗</a><a href="https://github.com/asancheza/assembly" aria-label="View Assembly source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/assembly/" aria-label="Visit the assembly website">Visit website ↗</a><a href="https://github.com/asancheza/assembly" aria-label="View assembly source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/assembly.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Assembly learning path from familiar commands through NASM source to Linux syscalls"><figcaption>An illustrative learning path, not execution output. <a href="https://alejandrosanchezacosta.com/assembly/catalog/">Browse the read-only catalog ↗</a>; the hosted website does not run assembly.</figcaption></figure>
         </article>
         <article id="minik-cuda" class="card" data-category="development gpu">
           <span class="number">24 / Native GPU research</span>
           <div class="project-details"><div>
-          <h3>Minik CUDA</h3><p>An experimental native NVIDIA/CUDA port for Minik OS, with PCI device discovery, driver diagnostics and incremental OS-interface integration. CUDA execution is not yet implemented; no CPU-compute fallback.</p>
+          <h3>minik-cuda</h3><p>An experimental native NVIDIA/CUDA port for Minik OS, with PCI device discovery, driver diagnostics and incremental OS-interface integration. CUDA execution is not yet implemented; no CPU-compute fallback.</p>
           </div>
-          <div class="card-links"><a href="https://github.com/asancheza/minik-cuda" aria-label="View Minik CUDA source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://github.com/asancheza/minik-cuda" aria-label="View minik-cuda source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/minik-cuda.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Minik CUDA port scope: device discovery and driver integration, with CUDA execution not yet implemented"><figcaption>An illustrative port overview, not a running GPU workload or benchmark. This project has no standalone website.</figcaption></figure>
         </article>
         <article id="codeater" class="card" data-category="development security">
           <span class="number">25 / Code security</span>
           <div class="project-details"><div>
-          <h3>Codeater</h3><p>A local web application and CLI for code and dependency security analysis of GitHub repositories, using Opengrep and OSV-Scanner. Review findings, data flows and dependency advisories with reports persisted in SQLite.</p>
+          <h3>codeater</h3><p>A local web application and CLI for code and dependency security analysis of GitHub repositories, using Opengrep and OSV-Scanner. Review findings, data flows and dependency advisories with reports persisted in SQLite.</p>
           </div>
-          <div class="card-links"><a href="https://alejandrosanchezacosta.com/codeater/" aria-label="Visit the Codeater website">Visit website ↗</a><a href="https://github.com/asancheza/codeater" aria-label="View Codeater source code on GitHub">Source code ↗</a></div>
+          <div class="card-links"><a href="https://alejandrosanchezacosta.com/codeater/" aria-label="Visit the codeater website">Visit website ↗</a><a href="https://github.com/asancheza/codeater" aria-label="View codeater source code on GitHub">Source code ↗</a></div>
           </div>
           <figure class="project-preview"><img src="media/codeater.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Codeater analysis workflow using Opengrep and OSV-Scanner to produce local reports"><figcaption>An illustrative analysis workflow, not a scan report or application screenshot. No repositories are scanned or uploaded by this page.</figcaption></figure>
         </article>

@@ -44,33 +44,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
 .skip { position: fixed; top: -100px; left: 20px; z-index: 20; padding: 10px; background: var(--panel); }
 .skip:focus { top: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 button, .button { border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--text); }
 button { padding: 7px 12px; }
-.hero { padding: 56px 0 0; }
+.hero { padding: 32px 0 0; }
 .eyebrow { color: var(--muted); font-size: 12px; letter-spacing: .02em; }
 h1, h2, h3 { line-height: 1.03; letter-spacing: -.045em; font-weight: 550; }
-h1 { max-width: 900px; margin: 18px 0; font-size: clamp(36px, 5vw, 64px); }
-h1 span { color: var(--muted); }
-.hero-description { max-width: 600px; color: var(--muted); font-size: 17px; line-height: 1.5; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 48px; }
+h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); }
+.hero-description { margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 11px 18px; font-size: 13px; font-weight: 550; }
 .primary { background: var(--button); color: var(--button-text); border-color: var(--button); }
 .button:hover, button:hover { border-color: var(--accent); }
-.collection-index { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.collection-index span { padding: 18px 0; color: var(--muted); font-size: 13px; }
-.collection-index span + span { border-left: 1px solid var(--line); padding-left: 30px; }
-.projects { padding-top: 48px; }
-.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 28px; }
+.projects { padding-top: 24px; }
 h2 { margin: 18px 0 0; font-size: clamp(38px, 4.5vw, 56px); }
-.section-heading h2 { font-size: clamp(32px, 3.5vw, 44px); }
-.section-heading > p { margin: 0 0 4px; color: var(--muted); font-size: 16px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters button { padding: 8px 14px; border-radius: 999px; font-size: 12px; background: transparent; }
 .filters [aria-pressed="true"] { background: var(--button); color: var(--button-text); border-color: var(--button); }
 .project-count { display: inline-block; margin: 18px 20px 0 0; color: var(--muted); font-size: 12px; }
 #motion-toggle { font-size: 12px; background: transparent; }
-.grid { display: block; margin-top: 52px; }
-.card { padding: 64px 0 80px; border-top: 1px solid var(--line); }
+.grid { display: block; margin-top: 24px; }
+.card { padding: 32px 0 48px; border-top: 1px solid var(--line); }
 .number { color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; }
 .project-details { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin: 22px 0 36px; }
 .project-details > div:first-child { max-width: 610px; }
@@ -89,19 +82,12 @@ footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
 footer nav a { white-space: nowrap; }
 @media (max-width: 800px) {
-  .section-heading, .project-details { display: block; }
-  .section-heading > p, .card-links { margin-top: 24px; }
+  .project-details { display: block; }
+  .card-links { margin-top: 24px; }
   footer { flex-wrap: wrap; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 40px); }
-  .hero { padding-top: 36px; }
-  .hero-description { font-size: 16px; }
-  .hero-actions { margin-bottom: 32px; }
-  .collection-index span { padding: 14px 0; font-size: 10px; }
-  .collection-index span + span { padding-left: 10px; }
-  .projects { padding-top: 36px; }
-  .card { padding: 40px 0 50px; }
   .project-details p { font-size: 16px; }
   .contribute { padding: 65px 0; }
 }

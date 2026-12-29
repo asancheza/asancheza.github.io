@@ -43,7 +43,7 @@ test('static page templates gain the shared header without changing page content
 
 test('Open Source publishes LinuxScope and CloudAI Templates as filterable projects with previews', async () => {
   const html = await read('dist/opensource/index.html');
-  for (const [id, title] of [['linuxscope', 'LinuxScope'], ['cloudai-templates', 'CloudAI Templates']]) {
+  for (const [id, title] of [['linuxscope', 'linuxscope'], ['cloudai-templates', 'cloudai-templates']]) {
     const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="development(?: [^"]*)?">([\\s\\S]*?)</article>`))?.[1];
     assert.ok(card, `Missing filterable project: ${title}`);
     assert.ok(card.includes(`<h3>${title}</h3>`));
@@ -94,15 +94,33 @@ test('topic filters include multi-topic projects and restore the catalog with Al
     assert.equal(count.textContent, `${visible.length} of ${cards.length} projects`);
     return visible.map(card => card.title);
   };
-  assert.deepEqual(select('security'), ['Dockscan', 'pkt', 'Codeater', 'srfc']);
-  assert.deepEqual(select('cloud'), ['Kube Commander', 'CloudTidy', 'Cloud Dojo', 'Agent Harbor', 'CloudAI Templates', 'sre-trends']);
-  assert.deepEqual(select('gpu'), ['Korral', 'GPUMend', 'Minik CUDA']);
-  assert.deepEqual(select('linux'), ['Podtui', 'LinuxScope', 'pkt', 'Assembly']);
-  assert.deepEqual(select('learning'), ['Cloud Dojo', 'sre-trends', 'Minik', 'Assembly']);
-  assert.deepEqual(select('ai'), ['AgentDeck', 'Agent Harbor', 'CloudAI Templates', 'sre-trends', 'Korral', 'GPUMend']);
-  assert.ok(select('kubernetes').includes('CloudAI Templates'));
-  assert.ok(select('development').includes('KubeOp'));
+  assert.deepEqual(select('security'), ['dockscan', 'pkt', 'codeater', 'srfc']);
+  assert.deepEqual(select('cloud'), ['kube-commander', 'cloudtidy', 'cloud-dojo', 'agent-harbor', 'cloudai-templates', 'sre-trends']);
+  assert.deepEqual(select('gpu'), ['korral', 'gpumend', 'minik-cuda']);
+  assert.deepEqual(select('linux'), ['podtui', 'linuxscope', 'pkt', 'assembly']);
+  assert.deepEqual(select('learning'), ['cloud-dojo', 'sre-trends', 'minik', 'assembly']);
+  assert.deepEqual(select('ai'), ['agentdeck', 'agent-harbor', 'cloudai-templates', 'sre-trends', 'korral', 'gpumend']);
+  assert.ok(select('kubernetes').includes('cloudai-templates'));
+  assert.ok(select('development').includes('kubeop'));
   assert.deepEqual(select('all'), cards.map(card => card.title));
+});
+
+test('catalog names match repository identifiers and the introduction stays compact', async () => {
+  const html = await read('dist/opensource/index.html');
+  const readme = await read('opensource/README.md');
+  const cards = [...html.matchAll(/<article\b[^>]*class="card"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.ok(cards.length > 0);
+  for (const [, card] of cards) {
+    const name = card.match(/<h3>([^<]+)<\/h3>/)?.[1];
+    const repository = card.match(/href="https:\/\/github\.com\/asancheza\/([^"/]+)"/)?.[1];
+    assert.match(name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal(name, repository);
+    assert.ok(card.includes(`aria-label="View ${name} source code on GitHub"`));
+    assert.ok(readme.includes(`| ${name} |`));
+  }
+  assert.match(html, /<h1 id="hero-title">Open source<\/h1>/);
+  assert.match(html, /id="projects-title" class="sr-only">Projects<\/h2>/);
+  assert.doesNotMatch(html, /hero-actions|collection-index|section-heading|Tools to build|From source code/);
 });
 
 test('legacy blog entry redirects to the canonical blog with a non-JavaScript fallback', async () => {
@@ -147,7 +165,7 @@ test('Resh appears in the catalog with a preview and an explicit early-stage sta
   assert.match(card, /not a functioning terminal/);
   assert.match(card, /no commands run/);
   const count = (html.match(/<article\b[^>]*class="card"/g) ?? []).length;
-  assert.ok(html.includes(`The collection / ${count} projects`));
+  assert.ok(html.includes(`aria-live="polite">${count} projects</p>`));
 });
 
 test('Minik is filterable with honest capabilities and the introduction has no fixed total', async () => {
@@ -169,7 +187,7 @@ test('Minik is filterable with honest capabilities and the introduction has no f
   assert.match(card, /not a running OS screenshot/);
   assert.match(card, /not Linux/);
   const introduction = html.match(/<p class="hero-description">([^<]+)<\/p>/)?.[1];
-  assert.equal(introduction, 'Projects to work with Kubernetes, troubleshoot Linux, explore the cloud, discover technical content and take your development workflow further.');
+  assert.equal(introduction, 'Tools for cloud, security and development.');
   assert.match(html, /<meta name="description" content="Open source projects by asancheza/);
 });
 
@@ -231,7 +249,7 @@ test('recent projects publish filterable cards with valid previews and honest de
   assert.ok(html.includes('href="https://alejandrosanchezacosta.com/assembly/catalog/"'));
   assert.ok(html.includes('href="https://alejandrosanchezacosta.com/srfc/demo/"'));
   const count = (html.match(/<article\b[^>]*class="card"/g) ?? []).length;
-  assert.ok(html.includes(`The collection / ${count} projects`));
+  assert.ok(html.includes(`aria-live="polite">${count} projects</p>`));
   const numbers = [...html.matchAll(/<span class="number">(\d+) \//g)].map(match => Number(match[1]));
   assert.deepEqual(numbers, Array.from({ length: count }, (_, index) => index + 1));
 });
