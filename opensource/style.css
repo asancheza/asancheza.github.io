@@ -65,7 +65,7 @@ h2 { margin: 18px 0 0; font-size: clamp(38px, 4.5vw, 56px); }
 .section-heading h2 { font-size: clamp(32px, 3.5vw, 44px); }
 .section-heading > p { margin: 0 0 4px; color: var(--muted); font-size: 16px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button { font-size: 12px; background: transparent; }
+.filters button { padding: 8px 14px; border-radius: 999px; font-size: 12px; background: transparent; }
 .filters [aria-pressed="true"] { background: var(--button); color: var(--button-text); border-color: var(--button); }
 .project-count { display: inline-block; margin: 18px 20px 0 0; color: var(--muted); font-size: 12px; }
 #motion-toggle { font-size: 12px; background: transparent; }

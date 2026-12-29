@@ -47,6 +47,13 @@ python3 -m http.server 8000 --directory dist
 
 Open <http://localhost:8000/opensource/>. Projects, static images and links work without JavaScript; JavaScript adds category filters, theme switching and playback of visible GIFs. The initial theme follows your system preference, and a manual selection lasts until you reload the page.
 
+Topic tags above the project list filter by Kubernetes, Cloud, Security, Linux,
+AI, GPU, Learning or Development. Select one topic at a time; All restores the
+complete catalog. Projects can belong to multiple topics, stored as
+space-separated tokens in each card's `data-category` attribute. Add matching
+`data-filter` buttons when introducing a topic. The result count and pressed
+button state update with each selection; without JavaScript all cards remain visible.
+
 ## Demos
 
 Each project has a large preview. Kube Commander, KubeGraph and ArgoRun use their published recordings, linked from their original websites. The other nine GIFs are recorded tours of the projects' public websites (CloudTidy uses its web simulator with synthetic data), not recordings of applications running against real infrastructure. KubeOp shows an illustrative reconciliation lab without contacting Kubernetes; Dockscan shows illustrative reports without scanning or uploading files. LinuxScope uses its published static terminal capture from a Linux container, with a link to its browser demo. CloudAI Templates uses a static screenshot of its public website and illustrative CLI preview; no tools are connected or executed. Each preview identifies its source.

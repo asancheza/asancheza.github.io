@@ -7,7 +7,7 @@ const projectCount = document.querySelector("#project-count");
 function filterProjects(category) {
   let count = 0;
   for (const card of cards) {
-    card.hidden = category !== "all" && card.dataset.category !== category;
+    card.hidden = category !== "all" && !card.dataset.category.split(/\s+/).includes(category);
     if (!card.hidden) count += 1;
   }
   for (const button of filters.querySelectorAll("button")) {

@@ -44,7 +44,7 @@ test('static page templates gain the shared header without changing page content
 test('Open Source publishes LinuxScope and CloudAI Templates as filterable projects with previews', async () => {
   const html = await read('dist/opensource/index.html');
   for (const [id, title] of [['linuxscope', 'LinuxScope'], ['cloudai-templates', 'CloudAI Templates']]) {
-    const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="development">([\\s\\S]*?)</article>`))?.[1];
+    const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="development(?: [^"]*)?">([\\s\\S]*?)</article>`))?.[1];
     assert.ok(card, `Missing filterable project: ${title}`);
     assert.ok(card.includes(`<h3>${title}</h3>`));
     assert.ok(card.includes(`href="https://alejandrosanchezacosta.com/${id}/"`));
@@ -53,6 +53,56 @@ test('Open Source publishes LinuxScope and CloudAI Templates as filterable proje
     assert.match(card, /<figcaption>[^<]+/);
   }
   assert.ok(html.includes('href="https://alejandrosanchezacosta.com/linuxscope/demo/"'));
+});
+
+test('topic filters include multi-topic projects and restore the catalog with All', async () => {
+  const html = await read('dist/opensource/index.html');
+  const cards = [...html.matchAll(/<article\b[^>]*data-category="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+    .map(match => ({
+      dataset: { category: match[1] },
+      title: match[2].match(/<h3>([^<]+)<\/h3>/)[1],
+      hidden: false,
+    }));
+  const buttons = [...html.matchAll(/<button\b[^>]*data-filter="([^"]+)"[^>]*>/g)].map(match => ({
+    dataset: { filter: match[1] },
+    setAttribute(name, value) { this[name] = value; },
+    addEventListener(name, callback) { this[name] = callback; },
+  }));
+  const filters = { hidden: true, querySelectorAll: () => buttons };
+  const count = { hidden: true };
+  const motion = { setAttribute() {}, addEventListener() {} };
+  const topics = buttons.map(button => button.dataset.filter);
+  for (const card of cards) {
+    for (const topic of card.dataset.category.split(/\s+/)) {
+      assert.ok(topics.includes(topic), `Unreachable topic: ${topic}`);
+    }
+  }
+  runInNewContext(await read('dist/opensource/site.js'), {
+    document: {
+      querySelector: selector => ({ '#filters': filters, '#project-count': count, '#motion-toggle': motion })[selector],
+      querySelectorAll: selector => selector === '.card' ? cards : [],
+    },
+    window: { matchMedia: () => ({ matches: true, addEventListener() {} }) },
+    IntersectionObserver: class { observe() {} },
+  });
+  assert.equal(filters.hidden, false);
+  assert.equal(count.hidden, false);
+  const select = topic => {
+    buttons.find(button => button.dataset.filter === topic).click();
+    assert.deepEqual(buttons.filter(button => button['aria-pressed'] === 'true').map(button => button.dataset.filter), [topic]);
+    const visible = cards.filter(card => !card.hidden);
+    assert.equal(count.textContent, `${visible.length} of ${cards.length} projects`);
+    return visible.map(card => card.title);
+  };
+  assert.deepEqual(select('security'), ['Dockscan', 'pkt', 'Codeater', 'srfc']);
+  assert.deepEqual(select('cloud'), ['Kube Commander', 'CloudTidy', 'Cloud Dojo', 'Agent Harbor', 'CloudAI Templates', 'sre-trends']);
+  assert.deepEqual(select('gpu'), ['Korral', 'GPUMend', 'Minik CUDA']);
+  assert.deepEqual(select('linux'), ['Podtui', 'LinuxScope', 'pkt', 'Assembly']);
+  assert.deepEqual(select('learning'), ['Cloud Dojo', 'sre-trends', 'Minik', 'Assembly']);
+  assert.deepEqual(select('ai'), ['AgentDeck', 'Agent Harbor', 'CloudAI Templates', 'sre-trends', 'Korral', 'GPUMend']);
+  assert.ok(select('kubernetes').includes('CloudAI Templates'));
+  assert.ok(select('development').includes('KubeOp'));
+  assert.deepEqual(select('all'), cards.map(card => card.title));
 });
 
 test('legacy blog entry redirects to the canonical blog with a non-JavaScript fallback', async () => {
@@ -102,7 +152,7 @@ test('Resh appears in the catalog with a preview and an explicit early-stage sta
 
 test('Minik is filterable with honest capabilities and the introduction has no fixed total', async () => {
   const html = await read('dist/opensource/index.html');
-  const card = html.match(/<article id="minik" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];
+  const card = html.match(/<article id="minik" class="card" data-category="development(?: [^"]*)?">([\s\S]*?)<\/article>/)?.[1];
   assert.ok(card, 'Missing filterable Minik card');
   assert.ok(card.includes('href="https://alejandrosanchezacosta.com/minik/"'));
   assert.ok(card.includes('href="https://github.com/asancheza/minik"'));
@@ -126,7 +176,7 @@ test('Minik is filterable with honest capabilities and the introduction has no f
 test('Korral, GPUMend and Roco are filterable, and the GPU projects are labeled as MVPs on simulated nodes', async () => {
   const html = await read('dist/opensource/index.html');
   for (const [id, category] of [['korral', 'kubernetes'], ['gpumend', 'kubernetes'], ['roco', 'development']]) {
-    const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="${category}">([\\s\\S]*?)</article>`))?.[1];
+    const card = html.match(new RegExp(`<article id="${id}" class="card" data-category="${category}(?: [^"]*)?">([\\s\\S]*?)</article>`))?.[1];
     assert.ok(card, `Missing filterable project: ${id}`);
     assert.ok(card.includes(`href="https://alejandrosanchezacosta.com/${id}/"`));
     assert.ok(card.includes(`href="https://github.com/asancheza/${id}"`));
@@ -137,7 +187,7 @@ test('Korral, GPUMend and Roco are filterable, and the GPU projects are labeled 
 
 test('Gitlane is filterable with an early-alpha status and a labeled offline demo', async () => {
   const html = await read('dist/opensource/index.html');
-  const card = html.match(/<article id="gitlane" class="card" data-category="kubernetes">([\s\S]*?)<\/article>/)?.[1];
+  const card = html.match(/<article id="gitlane" class="card" data-category="kubernetes(?: [^"]*)?">([\s\S]*?)<\/article>/)?.[1];
   assert.ok(card, 'Missing filterable Gitlane card');
   for (const url of [
     'https://alejandrosanchezacosta.com/gitlane/',
@@ -156,7 +206,7 @@ test('recent projects publish filterable cards with valid previews and honest de
   const html = await read('dist/opensource/index.html');
   const readme = await read('opensource/README.md');
   for (const id of ['pkt', 'assembly', 'minik-cuda', 'codeater', 'srfc']) {
-    const cards = [...html.matchAll(new RegExp(`<article id="${id}" class="card" data-category="development">([\\s\\S]*?)</article>`, 'g'))];
+    const cards = [...html.matchAll(new RegExp(`<article id="${id}" class="card" data-category="development(?: [^"]*)?">([\\s\\S]*?)</article>`, 'g'))];
     assert.equal(cards.length, 1, `Expected one filterable card: ${id}`);
     const card = cards[0][1];
     const source = `https://github.com/asancheza/${id}`;
@@ -188,7 +238,7 @@ test('recent projects publish filterable cards with valid previews and honest de
 
 test('sre-trends connects the catalog, original preview and prerendered article', async () => {
   const catalog = await read('dist/opensource/index.html');
-  const card = catalog.match(/<article id="sre-trends" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];
+  const card = catalog.match(/<article id="sre-trends" class="card" data-category="development(?: [^"]*)?">([\s\S]*?)<\/article>/)?.[1];
   assert.ok(card, 'Missing filterable sre-trends card');
   assert.ok(card.includes('href="https://alejandrosanchezacosta.com/sre-trends/#/app"'));
   assert.ok(card.includes('href="https://github.com/asancheza/sre-trends"'));

@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://alejandrosanchezacosta.com/opensource/">
   <title>Open Source — asancheza</title>
-  <link rel="stylesheet" href="style.css?v=20261225-compact">
+  <link rel="stylesheet" href="style.css?v=20261229-topics">
   <link rel="stylesheet" href="/shared/header.css?v=20261222-header">
   <script type="module" src="/site.js?v=20261222-header"></script>
-  <script src="site.js?v=20261222-header" defer></script>
+  <script src="site.js?v=20261229-topics" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,10 +31,15 @@
         <div><p class="eyebrow">The collection / 26 projects</p><h2 id="projects-title">From source code.<br>To your workflow.</h2></div>
         <p>A closer look at every tool.<br>Its story, its demo and its code.</p>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by topic" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="kubernetes" aria-pressed="false">Kubernetes</button>
         <button type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+        <button type="button" data-filter="security" aria-pressed="false">Security</button>
+        <button type="button" data-filter="linux" aria-pressed="false">Linux</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+        <button type="button" data-filter="gpu" aria-pressed="false">GPU</button>
+        <button type="button" data-filter="learning" aria-pressed="false">Learning</button>
         <button type="button" data-filter="development" aria-pressed="false">Development</button>
       </div>
       <p id="project-count" class="project-count" role="status" aria-live="polite" hidden></p>
@@ -49,7 +54,7 @@
           </div>
           <figure class="project-preview"><img src="media/kube-hec.png" data-gif="media/kube-hec.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Kube HEC website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
         </article>
-        <article class="card" data-category="kubernetes">
+        <article class="card" data-category="kubernetes cloud">
           <span class="number">02 / Operations</span>
           <div class="project-details"><div>
           <h3>Kube Commander</h3><p>Manage multiple Kubernetes clusters.</p>
@@ -76,7 +81,7 @@
           </div>
           <figure class="project-preview"><img src="media/cloudtidy.png" data-gif="media/cloudtidy.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public CloudTidy web demo"><figcaption>A tour of the web simulator with synthetic data. No live cloud accounts are accessed.</figcaption></figure>
         </article>
-        <article class="card" data-category="cloud">
+        <article class="card" data-category="cloud learning">
           <span class="number">05 / Learning</span>
           <div class="project-details"><div>
           <h3>Cloud Dojo</h3><p>A cloud lab simulator.</p>
@@ -94,7 +99,7 @@
           </div>
           <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/argorun/console.png" data-gif="https://alejandrosanchezacosta.com/argorun/console-tour.gif" loading="lazy" decoding="async" alt="Tour of the ArgoRun console"><figcaption>A demo recording published by ArgoRun.</figcaption></figure>
         </article>
-        <article class="card" data-category="development">
+        <article class="card" data-category="development ai">
           <span class="number">07 / Agents</span>
           <div class="project-details"><div>
           <h3>AgentDeck</h3><p>Run AI agents across multiple terminals with shared context.</p>
@@ -112,7 +117,7 @@
           </div>
           <figure class="project-preview"><img src="media/git-friendly.png" data-gif="media/git-friendly.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Git Friendly website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
         </article>
-        <article class="card" data-category="development">
+        <article class="card" data-category="development linux">
           <span class="number">09 / Containers</span>
           <div class="project-details"><div>
           <h3>Podtui</h3><p>A terminal interface for managing Podman containers.</p>
@@ -121,7 +126,7 @@
           </div>
           <figure class="project-preview"><img src="media/podtui.png" data-gif="media/podtui.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Podtui website"><figcaption>A tour of the project website, not a recording of the running application.</figcaption></figure>
         </article>
-        <article class="card" data-category="development">
+        <article class="card" data-category="development ai cloud">
           <span class="number">10 / Agent infrastructure</span>
           <div class="project-details"><div>
           <h3>Agent Harbor</h3><p>A lightweight control plane for agents, with isolated sandboxes, persistent files and auto-sleep.</p>
@@ -130,7 +135,7 @@
           </div>
           <figure class="project-preview"><img src="media/agent-harbor.png?v=1d5e8093" data-gif="media/agent-harbor.gif?v=cad4b06c" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Agent Harbor website"><figcaption>A tour of the website and its illustrative preview. Not a live session; no agents are running.</figcaption></figure>
         </article>
-        <article id="kubeop" class="card" data-category="kubernetes">
+        <article id="kubeop" class="card" data-category="kubernetes development">
           <span class="number">11 / Operator SDK</span>
           <div class="project-details"><div>
           <h3>KubeOp</h3><p>A Go SDK and starter kit for Kubernetes operators, with a project CLI and three working examples.</p>
@@ -139,7 +144,7 @@
           </div>
           <figure class="project-preview"><img src="media/kubeop.png" data-gif="media/kubeop.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public KubeOp website and its operator examples"><figcaption>A tour of the website and its illustrative reconciliation lab. No Kubernetes cluster is contacted.</figcaption></figure>
         </article>
-        <article id="dockscan" class="card" data-category="development">
+        <article id="dockscan" class="card" data-category="development security">
           <span class="number">12 / Container checks</span>
           <div class="project-details"><div>
           <h3>Dockscan</h3><p>A Rust CLI for Cargo SBOM vulnerabilities, Alpine image checks and offline Dockerfile rules.</p>
@@ -148,7 +153,7 @@
           </div>
           <figure class="project-preview"><img src="media/dockscan.png" data-gif="media/dockscan.gif" width="1100" height="700" loading="lazy" decoding="async" alt="Tour of the public Dockscan website and its illustrative reports"><figcaption>A tour of the website and its illustrative scan reports. No files are scanned or uploaded.</figcaption></figure>
         </article>
-        <article id="linuxscope" class="card" data-category="development">
+        <article id="linuxscope" class="card" data-category="development linux">
           <span class="number">13 / Linux troubleshooting</span>
           <div class="project-details"><div>
           <h3>LinuxScope</h3><p>A Rust toolkit for troubleshooting Linux processes, file descriptors, inodes and sockets through CLI, TUI and web interfaces.</p>
@@ -157,7 +162,7 @@
           </div>
           <figure class="project-preview"><img src="https://alejandrosanchezacosta.com/linuxscope/media/tui-processes.png" width="1230" height="868" loading="lazy" decoding="async" alt="LinuxScope terminal process explorer showing processes, descriptors and memory"><figcaption>A terminal screenshot published by LinuxScope, captured in a Linux container. <a href="https://alejandrosanchezacosta.com/linuxscope/demo/">Try the browser demo ↗</a></figcaption></figure>
         </article>
-        <article id="cloudai-templates" class="card" data-category="development">
+        <article id="cloudai-templates" class="card" data-category="development ai cloud kubernetes">
           <span class="number">14 / AI for operations</span>
           <div class="project-details"><div>
           <h3>CloudAI Templates</h3><p>AI skills, MCP servers, agents and runbooks for DevOps and SRE, with a searchable web catalog and local CLI.</p>
@@ -166,7 +171,7 @@
           </div>
           <figure class="project-preview"><img src="media/cloudai-templates.png" width="1100" height="700" loading="lazy" decoding="async" alt="CloudAI Templates website introducing its DevOps and SRE catalog"><figcaption>A screenshot of the public website and its illustrative CLI preview. No tools are connected or executed.</figcaption></figure>
         </article>
-        <article id="sre-trends" class="card" data-category="development">
+        <article id="sre-trends" class="card" data-category="development cloud kubernetes ai learning">
           <span class="number">15 / Technical discovery</span>
           <div class="project-details"><div>
           <h3>sre-trends</h3><p>A source-backed reading radar for SRE, Kubernetes, observability, cloud, AI engineering and developer careers. Filter collected content, inspect its evidence and save a browser-local reading list.</p>
@@ -184,7 +189,7 @@
           </div>
           <figure class="project-preview"><img src="media/resh.png" width="1100" height="486" loading="lazy" decoding="async" alt="Resh website design preview showing an embeddable terminal workspace and authored example output"><figcaption>A screenshot of the published design preview, not a functioning terminal. Example outputs are authored; no commands run and no host is contacted.</figcaption></figure>
         </article>
-        <article id="minik" class="card" data-category="development">
+        <article id="minik" class="card" data-category="development learning">
           <span class="number">17 / Operating systems</span>
           <div class="project-details"><div>
           <h3>Minik</h3><p>An educational x86_64 operating system written in Rust, with its own kernel, user-space processes, a shell and MicroPython. Includes IPv4 ping, DNS, UDP sockets and TCP client sockets. Boot it with QEMU in Docker, including on ARM Macs.</p>
@@ -193,7 +198,7 @@
           </div>
           <figure class="project-preview"><img src="media/minik.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Minik architecture: user-space init, shell, commands and MicroPython above a Rust kernel with memory, RAMFS and IPv4 networking"><figcaption>An illustrative architecture diagram, not a running OS screenshot. Minik has its own kernel; it is not Linux. TCP sockets support client connections, not servers.</figcaption></figure>
         </article>
-        <article id="korral" class="card" data-category="kubernetes">
+        <article id="korral" class="card" data-category="kubernetes gpu ai">
           <span class="number">18 / GPU scheduling</span>
           <div class="project-details"><div>
           <h3>Korral</h3><p>A Kubernetes scheduler plugin that keeps GPU training jobs in as few racks as possible, with gang scheduling, team quotas and optional reservations. An MVP tested on simulated nodes.</p>
@@ -211,7 +216,7 @@
           </div>
           <figure class="project-preview"><img src="media/roco.png" width="1100" height="700" loading="lazy" decoding="async" alt="Roco website showing a night delivery run in Tokyo"><figcaption>A screenshot of the project website with a gameplay image. <a href="https://alejandrosanchezacosta.com/roco/play/">Play in the browser ↗</a></figcaption></figure>
         </article>
-        <article id="gpumend" class="card" data-category="kubernetes">
+        <article id="gpumend" class="card" data-category="kubernetes gpu ai">
           <span class="number">20 / GPU repair</span>
           <div class="project-details"><div>
           <h3>GPUMend</h3><p>A Kubernetes operator that tells a broken GPU from a broken job, isolates the node, recreates the job elsewhere and returns the node once repaired. An MVP tested on simulated nodes.</p>
@@ -220,7 +225,7 @@
           </div>
           <figure class="project-preview"><img src="media/gpumend.png" width="1100" height="700" loading="lazy" decoding="async" alt="GPUMend website demo comparing a rule that counts errors on each GPU with GPUMend when a job has a bug"><figcaption>A screenshot of the simplified model on the website. No Kubernetes cluster or physical GPUs are involved.</figcaption></figure>
         </article>
-        <article id="gitlane" class="card" data-category="kubernetes">
+        <article id="gitlane" class="card" data-category="kubernetes development">
           <span class="number">21 / Continuous delivery</span>
           <div class="project-details"><div>
           <h3>Gitlane</h3><p>An independent Kubernetes-native CI/CD engine in Go, with isolated CI jobs, immutable artifact promotion, reviewed plans and rollout verification. Early alpha; no Argo CD or Argo Workflows dependency.</p>
@@ -229,7 +234,7 @@
           </div>
           <figure class="project-preview"><img src="media/gitlane.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Gitlane delivery flow from a pinned Git revision through isolated CI, reviewed plans and verified rollout"><figcaption>An illustrative delivery flow, not a running pipeline screenshot. <a href="https://alejandrosanchezacosta.com/gitlane/demo/?demo=1">Try the offline demo ↗</a> with synthetic data; no Git or Kubernetes connection.</figcaption></figure>
         </article>
-        <article id="pkt" class="card" data-category="development">
+        <article id="pkt" class="card" data-category="development linux security">
           <span class="number">22 / Packet investigation</span>
           <div class="project-details"><div>
           <h3>pkt</h3><p>A Rust packet explorer for Linux with native capture, simultaneous TUI and local web views, and DNS, TCP, TLS and HTTP diagnostics. No tcpdump or libpcap dependency.</p>
@@ -238,7 +243,7 @@
           </div>
           <figure class="project-preview"><img src="media/pkt.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated pkt workflow from native Linux packet capture to terminal and local web investigation"><figcaption>An illustrative workflow, not a live capture or application screenshot. No traffic is captured by this page.</figcaption></figure>
         </article>
-        <article id="assembly" class="card" data-category="development">
+        <article id="assembly" class="card" data-category="development linux learning">
           <span class="number">23 / Assembly learning</span>
           <div class="project-details"><div>
           <h3>Assembly</h3><p>Learn Linux x86-64 assembly by implementing 50 familiar commands, with real NASM source, direct syscalls, a web catalog and a Rust TUI. Teaching programs, not replacements for GNU utilities.</p>
@@ -247,7 +252,7 @@
           </div>
           <figure class="project-preview"><img src="media/assembly.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Assembly learning path from familiar commands through NASM source to Linux syscalls"><figcaption>An illustrative learning path, not execution output. <a href="https://alejandrosanchezacosta.com/assembly/catalog/">Browse the read-only catalog ↗</a>; the hosted website does not run assembly.</figcaption></figure>
         </article>
-        <article id="minik-cuda" class="card" data-category="development">
+        <article id="minik-cuda" class="card" data-category="development gpu">
           <span class="number">24 / Native GPU research</span>
           <div class="project-details"><div>
           <h3>Minik CUDA</h3><p>An experimental native NVIDIA/CUDA port for Minik OS, with PCI device discovery, driver diagnostics and incremental OS-interface integration. CUDA execution is not yet implemented; no CPU-compute fallback.</p>
@@ -256,7 +261,7 @@
           </div>
           <figure class="project-preview"><img src="media/minik-cuda.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Minik CUDA port scope: device discovery and driver integration, with CUDA execution not yet implemented"><figcaption>An illustrative port overview, not a running GPU workload or benchmark. This project has no standalone website.</figcaption></figure>
         </article>
-        <article id="codeater" class="card" data-category="development">
+        <article id="codeater" class="card" data-category="development security">
           <span class="number">25 / Code security</span>
           <div class="project-details"><div>
           <h3>Codeater</h3><p>A local web application and CLI for code and dependency security analysis of GitHub repositories, using Opengrep and OSV-Scanner. Review findings, data flows and dependency advisories with reports persisted in SQLite.</p>
@@ -265,7 +270,7 @@
           </div>
           <figure class="project-preview"><img src="media/codeater.svg" width="1100" height="700" loading="lazy" decoding="async" alt="Illustrated Codeater analysis workflow using Opengrep and OSV-Scanner to produce local reports"><figcaption>An illustrative analysis workflow, not a scan report or application screenshot. No repositories are scanned or uploaded by this page.</figcaption></figure>
         </article>
-        <article id="srfc" class="card" data-category="development">
+        <article id="srfc" class="card" data-category="development security">
           <span class="number">26 / External surface inventory</span>
           <div class="project-details"><div>
           <h3>srfc</h3><p>A local-first CLI for external surface inventory, connecting domains, IPs, DNS and network ownership with traceable public evidence. Exports HTML, JSON and CSV reports; active checks require explicit authorization.</p>
