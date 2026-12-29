@@ -152,6 +152,40 @@ test('Gitlane is filterable with an early-alpha status and a labeled offline dem
   await access(resolve(root, 'dist/opensource/media/gitlane.svg'));
 });
 
+test('recent projects publish filterable cards with valid previews and honest destinations', async () => {
+  const html = await read('dist/opensource/index.html');
+  const readme = await read('opensource/README.md');
+  for (const id of ['pkt', 'assembly', 'minik-cuda', 'codeater', 'srfc']) {
+    const cards = [...html.matchAll(new RegExp(`<article id="${id}" class="card" data-category="development">([\\s\\S]*?)</article>`, 'g'))];
+    assert.equal(cards.length, 1, `Expected one filterable card: ${id}`);
+    const card = cards[0][1];
+    const source = `https://github.com/asancheza/${id}`;
+    assert.ok(card.includes(`href="${source}"`), id);
+    assert.ok(readme.includes(source), id);
+    assert.ok(card.includes(`src="media/${id}.svg"`), id);
+    assert.match(card, /alt="[^"]+"/);
+    assert.match(card, /<figcaption>An illustrative/);
+    const preview = await read(`dist/opensource/media/${id}.svg`);
+    assert.match(preview, /<svg\b/);
+    assert.match(preview, /<title\b/);
+    assert.match(preview, /<desc\b/);
+    if (id === 'minik-cuda') {
+      assert.doesNotMatch(card, /alejandrosanchezacosta\.com\/minik-cuda\//);
+      assert.match(card, /CUDA execution is not yet implemented/);
+      assert.match(card, /no CPU-compute fallback/);
+      assert.match(preview, /CUDA execution is not yet implemented/);
+    } else {
+      assert.ok(card.includes(`href="https://alejandrosanchezacosta.com/${id}/"`), id);
+    }
+  }
+  assert.ok(html.includes('href="https://alejandrosanchezacosta.com/assembly/catalog/"'));
+  assert.ok(html.includes('href="https://alejandrosanchezacosta.com/srfc/demo/"'));
+  const count = (html.match(/<article\b[^>]*class="card"/g) ?? []).length;
+  assert.ok(html.includes(`The collection / ${count} projects`));
+  const numbers = [...html.matchAll(/<span class="number">(\d+) \//g)].map(match => Number(match[1]));
+  assert.deepEqual(numbers, Array.from({ length: count }, (_, index) => index + 1));
+});
+
 test('sre-trends connects the catalog, original preview and prerendered article', async () => {
   const catalog = await read('dist/opensource/index.html');
   const card = catalog.match(/<article id="sre-trends" class="card" data-category="development">([\s\S]*?)<\/article>/)?.[1];

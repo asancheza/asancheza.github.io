@@ -29,6 +29,11 @@ The shared global header links to Home, Blog, Open source and Newsletter (ES), w
 | Roco | A 3D delivery arcade for the browser, built with Three.js. Seven vehicles, twelve destinations and timed runs, with keyboard and touch controls. | [Website](https://alejandrosanchezacosta.com/roco/) · [Play](https://alejandrosanchezacosta.com/roco/play/) | [GitHub](https://github.com/asancheza/roco) |
 | GPUMend | A Kubernetes operator that tells a broken GPU from a broken job, isolates the node, recreates the job elsewhere and returns the node once repaired. An MVP tested on simulated nodes. | [Website](https://alejandrosanchezacosta.com/gpumend/) | [GitHub](https://github.com/asancheza/gpumend) |
 | Gitlane | An independent Kubernetes-native CI/CD engine in Go, with isolated CI jobs, immutable artifact promotion, reviewed plans and rollout verification. Early alpha; no Argo dependency. | [Website](https://alejandrosanchezacosta.com/gitlane/) · [Offline demo](https://alejandrosanchezacosta.com/gitlane/demo/?demo=1) | [GitHub](https://github.com/asancheza/gitlane) |
+| pkt | A Rust packet explorer for Linux with native capture, simultaneous TUI and local web views, and DNS, TCP, TLS and HTTP diagnostics. No tcpdump or libpcap dependency. | [Website](https://alejandrosanchezacosta.com/pkt/) | [GitHub](https://github.com/asancheza/pkt) |
+| Assembly | Learn Linux x86-64 assembly by implementing 50 commands with NASM, direct syscalls, a web catalog and a Rust TUI. Teaching programs, not GNU replacements. | [Website](https://alejandrosanchezacosta.com/assembly/) · [Read-only catalog](https://alejandrosanchezacosta.com/assembly/catalog/) | [GitHub](https://github.com/asancheza/assembly) |
+| Minik CUDA | An experimental native NVIDIA/CUDA port for Minik OS, with device discovery, diagnostics and incremental OS-interface integration. CUDA execution is not yet implemented; no CPU-compute fallback. | No standalone website | [GitHub](https://github.com/asancheza/minik-cuda) |
+| Codeater | A local web application and CLI for code and dependency security analysis using Opengrep and OSV-Scanner, with reports persisted in SQLite. | [Website](https://alejandrosanchezacosta.com/codeater/) | [GitHub](https://github.com/asancheza/codeater) |
+| srfc | A local-first external surface inventory CLI with traceable public evidence and HTML, JSON and CSV reports. Active checks require explicit authorization. | [Website](https://alejandrosanchezacosta.com/srfc/) · [Synthetic demo](https://alejandrosanchezacosta.com/srfc/demo/) | [GitHub](https://github.com/asancheza/srfc) |
 
 ## Local development
 
@@ -69,6 +74,13 @@ gameplay image and links to the playable game.
 Gitlane uses an original static SVG illustrating its delivery flow, not a running
 pipeline screenshot. Its card identifies the early-alpha status and links to the
 offline console demo, which uses synthetic data without contacting Git or Kubernetes.
+
+pkt, Assembly, Minik CUDA, Codeater and srfc use original static SVG workflow
+illustrations, not screenshots, scan results or execution evidence. Assembly links
+to its read-only hosted catalog; srfc links to a synthetic inventory demo. No
+capture, assembly execution or security scan runs on the catalog page. Minik CUDA
+links only to its source repository because it has no standalone website, and
+explicitly identifies CUDA execution as not yet implemented.
 
 ## Publishing
 

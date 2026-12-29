@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title description">
+  <title id="title">pkt: from packets to investigation</title>
+  <desc id="description">An illustrative workflow, not a live capture. Native Linux packet capture feeds terminal and local web views for connection and protocol diagnostics.</desc>
+  <rect width="1100" height="700" rx="12" fill="#08090a"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="64" y="78" fill="#9291ff" font-size="15" letter-spacing="2">PKT / NATIVE LINUX PACKET EXPLORER</text>
+    <text x="64" y="150" fill="#f7f8f8" font-size="48">Every packet. A clearer picture.</text>
+    <text x="64" y="195" fill="#8a8f98" font-size="20">Rust / AF_PACKET / No tcpdump or libpcap</text>
+    <g fill="#101113" stroke="#32343c">
+      <rect x="64" y="280" width="292" height="170" rx="10"/>
+      <rect x="404" y="280" width="292" height="170" rx="10"/>
+      <rect x="744" y="280" width="292" height="170" rx="10"/>
+    </g>
+    <g fill="#f7f8f8" font-size="25">
+      <text x="88" y="340">Capture</text><text x="428" y="340">Inspect</text><text x="768" y="340">Investigate</text>
+    </g>
+    <g fill="#8a8f98" font-size="19">
+      <text x="88" y="398">Linux network interface</text><text x="428" y="398">TUI + local web views</text><text x="768" y="398">DNS / TCP / TLS / HTTP</text>
+      <text x="64" y="560">Native capture. Shared evidence. Two views.</text>
+      <text x="64" y="644" font-size="16">Illustrative workflow / No traffic is captured by this page.</text>
+    </g>
+  </g>
+</svg>

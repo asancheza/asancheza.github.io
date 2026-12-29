@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title description">
+  <title id="title">Minik CUDA: an experimental native port</title>
+  <desc id="description">An illustrative port overview, not a GPU benchmark. Device discovery, driver diagnostics and incremental OS-interface integration are available. CUDA execution is not yet implemented.</desc>
+  <rect width="1100" height="700" rx="12" fill="#08090a"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="64" y="78" fill="#9291ff" font-size="15" letter-spacing="2">MINIK CUDA / EXPERIMENTAL NATIVE PORT</text>
+    <text x="64" y="150" fill="#f7f8f8" font-size="48">A driver port. Step by step.</text>
+    <text x="64" y="195" fill="#8a8f98" font-size="20">Independent Minik workspace / Native NVIDIA integration</text>
+    <g fill="#101113" stroke="#32343c">
+      <rect x="64" y="280" width="292" height="170" rx="10"/>
+      <rect x="404" y="280" width="292" height="170" rx="10"/>
+      <rect x="744" y="280" width="292" height="170" rx="10"/>
+    </g>
+    <g fill="#f7f8f8" font-size="25">
+      <text x="88" y="340">Device discovery</text><text x="428" y="340">Driver integration</text><text x="768" y="340">CUDA execution</text>
+    </g>
+    <g fill="#8a8f98" font-size="19">
+      <text x="88" y="398">PCI + diagnostics</text><text x="428" y="398">Incremental OS interface</text><text x="768" y="398">Not yet implemented</text>
+      <text x="64" y="560">No CPU-compute fallback. No claimed CUDA workload results.</text>
+      <text x="64" y="644" font-size="16">Illustrative port overview / Not a running GPU workload or benchmark.</text>
+    </g>
+  </g>
+</svg>
