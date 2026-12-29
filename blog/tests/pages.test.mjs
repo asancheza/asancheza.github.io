@@ -56,6 +56,10 @@ test('published Bash gate preserves scanner outcomes under errexit', async () =>
 
 test('articles keep the relevant tool and end with website and source links', async () => {
   const cases = [
+    ['the-job-crashed-that-does-not-mean-the-gpu-is-broken', 'gpumend'],
+    ['you-tested-the-commit-did-you-deploy-the-same-artifact', 'gitlane'],
+    ['receiving-a-message-is-not-finishing-the-work', 'cloud-dojo'],
+    ['your-shell-ran-a-command-what-did-the-kernel-do', 'minik'],
     ['your-cronjob-exists-did-the-backup-actually-work', 'kubeop'],
     ['does-this-need-an-operator-or-just-a-helm-chart', 'kubeop'],
     ['scan-the-image-you-deploy-not-the-tag-you-remember', 'dockscan'],

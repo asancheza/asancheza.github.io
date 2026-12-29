@@ -8,6 +8,10 @@ These are illustrative articles, not reports of real deployments. They contain n
 
 | Article | The problem |
 | --- | --- |
+| [The job crashed. That doesn't mean the GPU is broken.](_articles/the-job-crashed-that-does-not-mean-the-gpu-is-broken.md) | GPUMend compares failures across jobs and nodes before isolating capacity, with simulated evidence and explicit recovery limits. |
+| [You tested the commit. Did you deploy the same artifact?](_articles/you-tested-the-commit-did-you-deploy-the-same-artifact.md) | Gitlane connects a pinned revision, promoted image digest, reviewed plan and rollout evidence without confusing them with application health. |
+| [Receiving a message is not finishing the work.](_articles/receiving-a-message-is-not-finishing-the-work.md) | Cloud Dojo makes queue visibility, redelivery and acknowledgement inspectable without promising real-provider fidelity. |
+| [Your shell ran a command. What did the kernel do?](_articles/your-shell-ran-a-command-what-did-the-kernel-do.md) | Minik provides a bounded native execution path for understanding shell dispatch, executable loading, syscalls and process completion. |
 | [Popular in your feed is not evidence of a trend.](_articles/popular-in-your-feed-is-not-evidence-of-a-trend.md) | sre-trends makes technical discovery inspectable without confusing a bounded source sample with global popularity or guaranteed virality. |
 | [Your incident summary is convincing. Where is the evidence?](_articles/your-incident-summary-is-convincing-where-is-the-evidence.md) | CloudAI Templates helps scope an agent-assisted investigation and keep observations separate from an unsupported root-cause story. |
 | [You deleted the log. Why is the disk still full?](_articles/you-deleted-the-log-why-is-the-disk-still-full.md) | LinuxScope connects unlinked files to live descriptors without mistaking a snapshot for proof of kernel reference identity or reclaimable bytes. |

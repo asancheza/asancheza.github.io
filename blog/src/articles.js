@@ -7,6 +7,10 @@ const sources = import.meta.glob('../_articles/*.md', {
 });
 
 const topics = {
+  'the-job-crashed-that-does-not-mean-the-gpu-is-broken': 'Kubernetes operators',
+  'you-tested-the-commit-did-you-deploy-the-same-artifact': 'Software supply chain',
+  'receiving-a-message-is-not-finishing-the-work': 'Cloud operations',
+  'your-shell-ran-a-command-what-did-the-kernel-do': 'Developer workflow',
   'popular-in-your-feed-is-not-evidence-of-a-trend': 'Developer workflow',
   'your-incident-summary-is-convincing-where-is-the-evidence': 'Agent workflows',
   'you-deleted-the-log-why-is-the-disk-still-full': 'Infrastructure',
